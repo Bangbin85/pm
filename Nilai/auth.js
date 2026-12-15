@@ -5,11 +5,15 @@
     const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHdMVhWO1tYoryYFKYgDqZIMIFDC2rLyFi-V7nvZAu0Rs5ZG-eWcmXvkCNj0QANSaA/exec';
 
     const AUTH_SESSION_KEY = 'bangbin_auth_session_v1';
+    const SESSION_DURATION_MS = 60 * 60 * 1000;
+    const SESSION_WARNING_MS = 2 * 60 * 1000;
     const MAX_IMAGE_DIMENSION = 1280;
     const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
     let selectedProofPayload = null;
     let finishPageTurn;
+    let activeSession = null;
+    let sessionTimer;
 
     function getAppsScriptUrl() {
         return String(DEFAULT_APPS_SCRIPT_URL || '').trim();
@@ -19,7 +23,7 @@
         return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(\?.*)?$/i.test(String(url || '').trim());
     }
 
-    function getSession() {
+    function readStoredSession() {
         try {
             const raw = localStorage.getItem(AUTH_SESSION_KEY);
             if (!raw) return null;
@@ -29,6 +33,17 @@
         } catch {
             return null;
         }
+    }
+
+    function remainingTime(loginAt) {
+        const elapsed = Date.now() - Date.parse(loginAt);
+        return elapsed >= 0 ? SESSION_DURATION_MS - elapsed : 0;
+    }
+
+    function getSession() {
+        const session = readStoredSession();
+        return session && session.loginAt === activeSession?.loginAt && remainingTime(session.loginAt) > 0
+            ? session : null;
     }
 
     function saveSession(user) {
@@ -47,9 +62,55 @@
         return sessionData;
     }
 
-    function clearSession() {
-        localStorage.removeItem(AUTH_SESSION_KEY);
+    function lockSession(expired) {
+        clearTimeout(sessionTimer);
+        activeSession = null;
+        document.getElementById('sessionWarning').hidden = true;
+        document.getElementById('actionCloseBtn')?.click();
+        document.querySelectorAll('.modal-backdrop').forEach(modal => {
+            modal.classList.remove('show');
+            modal.style.removeProperty('display');
+        });
+        setLoading(false);
         window.dispatchEvent(new Event('bangbin:logout'));
+        updateTopBarUserUI(null);
+        switchAuthTab('login');
+        document.getElementById('loginIntro').textContent = expired
+            ? 'Sesi 1 jam Anda telah berakhir. Silakan masuk kembali.'
+            : 'Masuk dengan NPSN sekolah Anda.';
+        setAuthGateVisible(true);
+        document.getElementById('loginNpsn')?.focus();
+    }
+
+    // Selalu hitung dari waktu login awal, termasuk setelah tab atau perangkat tertidur.
+    function checkSession() {
+        if (!activeSession) return;
+        const remaining = remainingTime(activeSession.loginAt);
+        const stored = readStoredSession();
+        if (!stored || stored.loginAt !== activeSession.loginAt) {
+            // Tab lain sudah keluar atau memulai sesi baru.
+            lockSession(remaining <= 0);
+            return;
+        }
+        if (remaining <= 0) {
+            localStorage.removeItem(AUTH_SESSION_KEY);
+            lockSession(true);
+            return;
+        }
+
+        const warn = remaining <= SESSION_WARNING_MS;
+        document.getElementById('sessionWarning').hidden = !warn;
+        clearTimeout(sessionTimer);
+        sessionTimer = setTimeout(checkSession, warn ? remaining : remaining - SESSION_WARNING_MS);
+    }
+
+    function startSession(session) {
+        activeSession = session;
+        checkSession();
+        if (!activeSession) return false;
+        updateTopBarUserUI(session);
+        setAuthGateVisible(false);
+        return true;
     }
 
     function setLoading(active, text = 'Memproses...') {
@@ -168,6 +229,9 @@
         if (!visible) finishPageTurn?.();
         gate.classList.toggle('show', Boolean(visible));
         document.body.classList.toggle('auth-locked', Boolean(visible));
+        document.querySelectorAll('.sidebar, .main-wrapper, #modalCetakContainer').forEach(el => {
+            el.inert = visible;
+        });
     }
 
     function switchAuthTab(tabName) {
@@ -323,8 +387,7 @@
 
             const session = saveSession(result.user);
             await syncProfileToLocalStore(session);
-            updateTopBarUserUI(session);
-            setAuthGateVisible(false);
+            if (!startSession(session)) return;
             e.target.reset();
 
             setLoading(false);
@@ -406,8 +469,7 @@
 
             const session = saveSession(result.user);
             await syncProfileToLocalStore(session);
-            updateTopBarUserUI(session);
-            setAuthGateVisible(false);
+            if (!startSession(session)) return;
 
             await notifyDialog(
                 'Pendaftaran Berhasil!',
@@ -442,12 +504,9 @@
             })
             : window.confirm('Yakin ingin keluar dari sesi saat ini?');
 
-        if (!confirmed) return;
-
-        clearSession();
-        updateTopBarUserUI(null);
-        switchAuthTab('login');
-        setAuthGateVisible(true);
+        if (!confirmed || !activeSession) return;
+        if (readStoredSession()?.loginAt === activeSession.loginAt) localStorage.removeItem(AUTH_SESSION_KEY);
+        lockSession(false);
     }
 
     function initAuth() {
@@ -495,11 +554,16 @@
 
         setupPasswordToggles();
 
-        const existingSession = getSession();
+        window.addEventListener('focus', checkSession);
+        window.addEventListener('pageshow', checkSession);
+        document.addEventListener('visibilitychange', checkSession);
+        window.addEventListener('storage', event => {
+            if (event.key === AUTH_SESSION_KEY || event.key === null) checkSession();
+        });
+
+        const existingSession = readStoredSession();
         if (existingSession) {
-            updateTopBarUserUI(existingSession);
-            setAuthGateVisible(false);
-            syncProfileToLocalStore(existingSession);
+            if (startSession(existingSession)) syncProfileToLocalStore(existingSession);
         } else {
             updateTopBarUserUI(null);
             setAuthGateVisible(true);

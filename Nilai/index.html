@@ -195,6 +195,23 @@
 
 /* === AUTH GATE (LOGIN & DAFTAR) === */
 body.auth-locked { overflow: hidden; }
+#sessionWarning {
+    position: fixed;
+    z-index: 10060;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    border: 1px solid #f5cd76;
+    border-radius: var(--radius-md);
+    background: #fffbeb;
+    color: #854d0e;
+    box-shadow: var(--shadow-md);
+    font-size: .9rem;
+    pointer-events: none;
+}
 .top-bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .auth-user-badge { display: none; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; background: #f1f5f9; color: var(--text-main); padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
 .btn-logout { display: none; align-items: center; gap: 6px; background: #fff; color: #dc2626; border: 1px solid #fecaca; padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s, border-color 0.2s; }
@@ -1069,6 +1086,10 @@ body.auth-locked { overflow: hidden; }
     </div>
 
     <!-- === GERBANG LOGIN & PENDAFTARAN === -->
+    <div id="sessionWarning" role="alert" hidden>
+        <strong>Sesi akan segera berakhir.</strong> Simpan pekerjaan Anda sekarang.
+    </div>
+
     <div id="authGateOverlay" class="auth-overlay show" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
         <div class="auth-card">
             <div class="auth-visual">
@@ -1097,7 +1118,7 @@ body.auth-locked { overflow: hidden; }
                     <div id="panelLogin" role="tabpanel" aria-labelledby="tabBtnLogin">
                     <form id="formLogin" class="auth-form" autocomplete="on">
                         <h2 class="auth-heading">Selamat datang</h2>
-                        <p class="auth-intro">Masuk dengan NPSN sekolah Anda.</p>
+                        <p id="loginIntro" class="auth-intro" role="status">Masuk dengan NPSN sekolah Anda.</p>
                         <div class="auth-field">
                             <label for="loginNpsn">NPSN sekolah</label>
                             <div class="field-container">
@@ -1272,7 +1293,7 @@ body.auth-locked { overflow: hidden; }
     <script src="Koku.js"></script>
     <script src="Pelengkap.js"></script>
     <script src="Hasil.js"></script>
-    <script src="auth.js?v=daftar-langsung-1"></script>
+    <script src="auth.js?v=sesi-1jam-1"></script>
 
     <script>
 window.alert = function(msg) { tampilkanModalNotif('Informasi', msg, false); };
