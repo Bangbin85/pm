@@ -7,8 +7,8 @@ let isTPEventsInitialized = false;
 let arrayTPLokalSaatIni = [];
 let currentDimensiKey = null;
 
-function memuatModulTP() {
-    const dataRapor = typeof loadData === 'function' ? loadData() : {};
+async function memuatModulTP() {
+    const dataRapor = typeof loadData === 'function' ? await loadData() : {};
     
     if (!dataRapor.tujuanPembelajaran) dataRapor.tujuanPembelajaran = {};
     if (!dataRapor.tujuanKokurikuler) dataRapor.tujuanKokurikuler = {};
@@ -40,12 +40,12 @@ function populasiDropdownTargetTP(dataRapor) {
 }
 
 function setupEventTP() {
-    document.getElementById('kategoriTP').addEventListener('change', () => {
-        const dataRapor = loadData();
+    document.getElementById('kategoriTP').addEventListener('change', async () => {
+        const dataRapor = await loadData();
         populasiDropdownTargetTP(dataRapor);
     });
 
-    document.getElementById('pilihTargetTP').addEventListener('change', (e) => {
+    document.getElementById('pilihTargetTP').addEventListener('change', async (e) => {
         const targetId = e.target.value;
         const targetNama = e.target.options[e.target.selectedIndex].text;
         const kategori = document.getElementById('kategoriTP').value;
@@ -60,12 +60,12 @@ function setupEventTP() {
             document.getElementById('areaKokuTP').style.display = 'none';
             document.getElementById('areaEditorTP').style.display = 'block';
             document.getElementById('judulEditorTP').innerText = `Daftar TP: ${targetNama}`;
-            memuatDataTPLokal(targetId);
+            await memuatDataTPLokal(targetId);
         } else {
             document.getElementById('areaEditorTP').style.display = 'none';
             document.getElementById('areaKokuTP').style.display = 'block';
             document.getElementById('judulKokuTP').innerText = `Pilih Dimensi Profil Pelajar Pancasila: ${targetNama}`;
-            renderDimensiKoku(targetId);
+            await renderDimensiKoku(targetId);
         }
     });
 
@@ -91,15 +91,15 @@ function setupEventTP() {
 
     const addTpForm = document.getElementById('addTpForm');
     if (addTpForm) {
-        addTpForm.addEventListener('submit', (e) => {
+        addTpForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const newTpInput = document.getElementById('newTpInput');
             const newVal = newTpInput.value.trim();
             if (newVal && currentDimensiKey) {
-                const dataRapor = loadData();
+                const dataRapor = await loadData();
                 if (!dataRapor.dimensiKokurikuler[currentDimensiKey].tujuan.includes(newVal)) {
                     dataRapor.dimensiKokurikuler[currentDimensiKey].tujuan.push(newVal);
-                    saveData(dataRapor);
+                    await saveData(dataRapor);
                     newTpInput.value = '';
                     
                     const currentKokuId = document.getElementById('pilihTargetTP').value;
@@ -118,10 +118,11 @@ function setupEventTP() {
 // ==========================================
 // AREA: LOGIKA MATA PELAJARAN
 // ==========================================
-function memuatDataTPLokal(targetId) {
-    const dataRapor = loadData();
+async function memuatDataTPLokal(targetId) {
+    const dataRapor = await loadData();
     const kelasAktif = dataRapor.infoDasar?.kelasAktif || 'kelas-1';
-    arrayTPLokalSaatIni = JSON.parse(JSON.stringify(dataRapor.tujuanPembelajaran?.[kelasAktif]?.[targetId] || []));
+    if (document.getElementById('pilihTargetTP').value !== targetId) return;
+    arrayTPLokalSaatIni = structuredClone(dataRapor.tujuanPembelajaran?.[kelasAktif]?.[targetId] ?? TP_DEFAULT_MASTER[kelasAktif]?.[targetId] ?? []);
     renderDaftarInputTP();
 }
 
@@ -139,7 +140,7 @@ function renderDaftarInputTP() {
         li.className = 'tp-item';
         li.innerHTML = `
             <div class="tp-number">${index + 1}.</div>
-            <textarea class="tp-textarea" placeholder="Ketik deskripsi tujuan pembelajaran di sini..." oninput="updateNilaiTPLokal(${index}, this.value)">${item.deskripsi || ''}</textarea>
+            <textarea class="tp-textarea" placeholder="Ketik deskripsi tujuan pembelajaran di sini..." oninput="updateNilaiTPLokal(${index}, this.value)">${escapeHtml(item.deskripsi)}</textarea>
             <button class="btn-tp-action btn-tp-delete" onclick="hapusBarisTPLokal(${index})" title="Hapus"><i class="fa-solid fa-xmark"></i></button>
         `;
         listContainer.appendChild(li);
@@ -165,14 +166,14 @@ async function simpanDataTPLokal() {
     btnSimpan.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
     btnSimpan.disabled = true;
 
-    const dataRapor = loadData();
+    const dataRapor = await loadData();
     const kelasAktif = dataRapor.infoDasar?.kelasAktif || 'kelas-1';
 
     if (!dataRapor.tujuanPembelajaran) dataRapor.tujuanPembelajaran = {};
     if (!dataRapor.tujuanPembelajaran[kelasAktif]) dataRapor.tujuanPembelajaran[kelasAktif] = {};
     dataRapor.tujuanPembelajaran[kelasAktif][targetId] = tpBersih;
 
-    saveData(dataRapor);
+    await saveData(dataRapor);
     arrayTPLokalSaatIni = tpBersih;
     renderDaftarInputTP();
 
@@ -185,10 +186,10 @@ async function simpanDataTPLokal() {
 }
 
 // LOGIKA MODAL MASTER MAPEL
-function bukaModalMasterTP() {
+async function bukaModalMasterTP() {
     const wadah = document.getElementById('wadahListMasterTP');
     wadah.innerHTML = '';
-    const dataRapor = loadData();
+    const dataRapor = await loadData();
     const kelasAktif = dataRapor.infoDasar?.kelasAktif || 'kelas-1';
     const targetId = document.getElementById('pilihTargetTP').value;
 
@@ -203,8 +204,8 @@ function bukaModalMasterTP() {
         masterDataTersedia.forEach(item => {
             wadah.innerHTML += `
                 <div class="master-tp-item">
-                    <input type="checkbox" class="chk-master-tp" value="${item.deskripsi}" id="chk-${item.id}">
-                    <label class="master-tp-label" for="chk-${item.id}">${item.deskripsi}</label>
+                    <input type="checkbox" class="chk-master-tp" value="${escapeHtml(item.deskripsi)}" data-tp-id="${item.id}" id="chk-${item.id}">
+                    <label class="master-tp-label" for="chk-${item.id}">${escapeHtml(item.deskripsi)}</label>
                 </div>`;
         });
     }
@@ -217,7 +218,10 @@ function masukkanTPTerpilih() {
     const checkboxes = document.querySelectorAll('.chk-master-tp:checked');
     let jumlahDitambah = 0;
     checkboxes.forEach(chk => {
-        arrayTPLokalSaatIni.push({ id: 'tp-' + Date.now() + Math.random().toString(16).slice(2), deskripsi: chk.value });
+        const masterId = chk.dataset.tpId;
+        const exists = arrayTPLokalSaatIni.some(tp => tp.id === masterId);
+        if (exists) return;
+        arrayTPLokalSaatIni.push({ id: masterId, deskripsi: chk.value });
         jumlahDitambah++;
     });
 
@@ -227,15 +231,15 @@ function masukkanTPTerpilih() {
         const container = document.getElementById('listInputTP').parentElement;
         container.scrollTop = container.scrollHeight;
     } else {
-        if (typeof showModal === 'function') showModal({ title: 'Peringatan', message: 'Tidak ada TP yang dicentang.', type: 'error' });
+        if (typeof showModal === 'function') showModal({ title: 'Peringatan', message: 'Pilih TP yang belum ada dalam daftar.', type: 'error' });
     }
 }
 
 // ==========================================
 // AREA: LOGIKA KOKURIKULER (DIMENSI)
 // ==========================================
-function renderDimensiKoku(kokuId) {
-    const dataRapor = loadData();
+async function renderDimensiKoku(kokuId) {
+    const dataRapor = await loadData();
     const wrapper = document.getElementById('dimensiInputsWrapper');
     wrapper.innerHTML = '';
     
@@ -262,9 +266,9 @@ function renderDimensiKoku(kokuId) {
     }
 }
 
-function bukaModalDimensi(key) {
+async function bukaModalDimensi(key) {
     currentDimensiKey = key;
-    const dataRapor = loadData();
+    const dataRapor = await loadData();
     const dimData = dataRapor.dimensiKokurikuler[key];
     const currentKokuId = document.getElementById('pilihTargetTP').value;
     const storedSelection = dataRapor.tujuanKokurikuler?.[currentKokuId]?.[key] || [];
@@ -291,14 +295,14 @@ function renderIsiModalDimensi(masterList, selectedList) {
         
         checkWrapper.insertAdjacentHTML('beforeend', `
             <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; padding: 8px; background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0;">
-                <input type="checkbox" class="chk-koku-tp" value="${tp}" id="${idChk}" ${isChecked} style="margin-top: 4px; transform: scale(1.2);">
-                <label for="${idChk}" style="font-size: 0.9rem; cursor: pointer; color: var(--text-main); line-height: 1.4; margin: 0;">${tp}</label>
+                <input type="checkbox" class="chk-koku-tp" value="${escapeHtml(tp)}" id="${idChk}" ${isChecked} style="margin-top: 4px; transform: scale(1.2);">
+                <label for="${idChk}" style="font-size: 0.9rem; cursor: pointer; color: var(--text-main); line-height: 1.4; margin: 0;">${escapeHtml(tp)}</label>
             </div>
         `);
         
         manageWrapper.insertAdjacentHTML('beforeend', `
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #cbd5e1;">
-                <p style="margin: 0; font-size: 0.85rem; color: var(--text-main); flex-grow: 1; padding-right: 15px;">${tp}</p>
+                <p style="margin: 0; font-size: 0.85rem; color: var(--text-main); flex-grow: 1; padding-right: 15px;">${escapeHtml(tp)}</p>
                 <div style="display: flex; gap: 5px;">
                     <button type="button" class="btn-save kompak" style="background: #f59e0b; padding: 5px 10px;" onclick="editMasterKokuTp(${idx})" title="Edit"><i class="fa-solid fa-pen"></i></button>
                     <button type="button" class="btn-save kompak" style="background: #ef4444; padding: 5px 10px;" onclick="hapusMasterKokuTp(${idx})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
@@ -308,8 +312,8 @@ function renderIsiModalDimensi(masterList, selectedList) {
     });
 }
 
-function editMasterKokuTp(idx) {
-    const dataRapor = loadData();
+async function editMasterKokuTp(idx) {
+    const dataRapor = await loadData();
     const masterList = dataRapor.dimensiKokurikuler[currentDimensiKey].tujuan;
     const oldVal = masterList[idx];
     document.getElementById('editKokuTpIdx').value = idx;
@@ -317,15 +321,15 @@ function editMasterKokuTp(idx) {
     document.getElementById('modalEditKokuTP').style.display = 'flex';
 }
 
-function simpanEditMasterKokuTp() {
+async function simpanEditMasterKokuTp() {
     const idx = document.getElementById('editKokuTpIdx').value;
     const newVal = document.getElementById('editKokuTpVal').value.trim();
-    const dataRapor = loadData();
+    const dataRapor = await loadData();
     const masterList = dataRapor.dimensiKokurikuler[currentDimensiKey].tujuan;
     
     if (newVal && newVal !== masterList[idx]) {
         masterList[idx] = newVal;
-        saveData(dataRapor);
+        await saveData(dataRapor);
         
         const checkedNodes = document.querySelectorAll('.chk-koku-tp:checked');
         const currentSelection = Array.from(checkedNodes).map(n => n.value);
@@ -346,9 +350,9 @@ async function hapusMasterKokuTp(idx) {
         if (!confirmed) return;
     }
 
-    const dataRapor = loadData();
+    const dataRapor = await loadData();
     dataRapor.dimensiKokurikuler[currentDimensiKey].tujuan.splice(idx, 1);
-    saveData(dataRapor);
+    await saveData(dataRapor);
     
     const masterList = dataRapor.dimensiKokurikuler[currentDimensiKey].tujuan;
     const checkedNodes = document.querySelectorAll('.chk-koku-tp:checked');
@@ -363,12 +367,12 @@ async function simpanPilihanDimensi() {
     const selected = Array.from(checkedNodes).map(n => n.value);
     const currentKokuId = document.getElementById('pilihTargetTP').value;
     
-    const dataRapor = loadData();
+    const dataRapor = await loadData();
     if (!dataRapor.tujuanKokurikuler) dataRapor.tujuanKokurikuler = {};
     if (!dataRapor.tujuanKokurikuler[currentKokuId]) dataRapor.tujuanKokurikuler[currentKokuId] = {};
     
     dataRapor.tujuanKokurikuler[currentKokuId][currentDimensiKey] = selected;
-    saveData(dataRapor);
+    await saveData(dataRapor);
     
     const total = dataRapor.dimensiKokurikuler[currentDimensiKey].tujuan.length;
     document.getElementById(`summary-${currentDimensiKey}`).innerHTML = `<i class="fa-solid fa-check-double" style="color: #10b981;"></i> ${selected.length} dari ${total} tujuan terpilih`;

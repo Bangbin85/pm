@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pemantauan Pendaftaran — Bangbin 6.2</title>
+    <link rel="icon" type="image/png" href="./BangbinLogo.png?v=8b668d7d" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --dark: #0f172a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 0.9rem;
+            min-height: 100vh;
+        }
+        .topbar {
+            background: var(--dark);
+            color: #fff;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #fff;
+        }
+        .brand h1 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+        .brand p {
+            margin: 0;
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline-light { background: transparent; color: #e2e8f0; border-color: rgba(255,255,255,0.22); }
+        .btn-outline-light:hover { background: rgba(255,255,255,0.08); }
+        .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+        .btn-outline:hover { background: #f1f5f9; }
+        .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        /* Login Gate */
+        .login-wrap {
+            min-height: calc(100vh - 66px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.15);
+        }
+        .login-card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+        .login-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.85rem; }
+        .field { margin-bottom: 14px; }
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .input-box { position: relative; display: flex; align-items: center; }
+        .input-box input {
+            width: 100%;
+            padding: 9px 38px 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        .input-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .eye-btn {
+            position: absolute;
+            right: 8px;
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .stat-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .filter-tab {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--muted);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .filter-tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .search-input {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            min-width: 260px;
+        }
+        .search-input:focus { outline: none; border-color: var(--primary); }
+
+        /* Table */
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 960px;
+            font-size: 0.84rem;
+        }
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            background: #f8fafc;
+            color: var(--muted);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fafc; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .badge-incomplete { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .badge-aktif { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .badge-ditolak, .badge-nonaktif { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+        .empty-state { text-align: center; padding: 36px 20px; color: var(--muted); }
+        /* Modal & Loading */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+            display: none; align-items: center; justify-content: center;
+            z-index: 9999; padding: 16px;
+        }
+        .modal-backdrop.show { display: flex; }
+        .modal-card {
+            background: #fff; border-radius: 10px; max-width: 420px; width: 100%;
+            padding: 20px; border: 1px solid var(--border); text-align: center;
+        }
+        .modal-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+        .modal-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.88rem; }
+        .modal-actions { display: flex; justify-content: center; gap: 8px; }
+
+        .loading-overlay {
+            position: fixed; inset: 0; background: rgba(255,255,255,0.82);
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 9990;
+        }
+        .loading-overlay.show { display: flex; }
+        .spinner {
+            width: 42px; height: 42px; border-radius: 50%;
+            border: 4px solid #e2e8f0; border-top-color: var(--primary);
+            animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+    <link rel="stylesheet" href="./bangbin-ui.css">
+</head>
+<body data-page="admin">
+    <header class="topbar">
+        <div class="brand">
+            <img src="./BangbinLogo.png?v=8b668d7d" alt="Logo Bangbin 6.2">
+            <div>
+                <h1>Panel Admin — Pemantauan Pendaftaran</h1>
+                <p>Lihat data pendaftar dan bukti donasi Bangbin 6.2.</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <a href="./index.html" class="btn btn-outline-light">
+                <i class="fa-solid fa-arrow-left"></i> Halaman Aplikasi
+            </a>
+            <button type="button" id="btnRefreshUsers" class="btn btn-primary" style="display: none;">
+                <i class="fa-solid fa-rotate"></i> Muat Ulang
+            </button>
+            <button type="button" id="btnAdminLogout" class="btn btn-outline-light" style="display: none;">
+                <i class="fa-solid fa-right-from-bracket"></i> Keluar Admin
+            </button>
+        </div>
+    </header>
+
+    <section id="adminLoginGate" class="login-wrap">
+        <form id="formAdminLogin" class="login-card">
+            <h2><i class="fa-solid fa-user-shield" style="color: var(--primary);"></i> Masuk Admin</h2>
+            <p>Masukkan password admin untuk melihat data pendaftar.</p>
+            <div class="field">
+                <label for="adminPasswordInput">Password Admin</label>
+                <div class="input-box">
+                    <input type="password" id="adminPasswordInput" placeholder="Masukkan password admin" required>
+                    <button type="button" id="toggleAdminPwd" class="eye-btn" title="Tampilkan/sembunyikan">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 10px;">
+                <i class="fa-solid fa-right-to-bracket"></i> Masuk Panel Admin
+            </button>
+        </form>
+    </section>
+
+    <main id="adminDashboard" class="container" style="display: none;">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Pendaftar</div>
+                <div class="stat-value" id="statTotal">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Belum Lengkap</div>
+                <div class="stat-value" id="statIncomplete" style="color: #b45309;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Aktif</div>
+                <div class="stat-value" id="statActive" style="color: #047857;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Ditolak / Nonaktif</div>
+                <div class="stat-value" id="statRejected" style="color: #b91c1c;">0</div>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="filter-tabs" role="tablist">
+                <button type="button" class="filter-tab active" data-filter="all">Semua</button>
+                <button type="button" class="filter-tab" data-filter="incomplete">Belum Lengkap</button>
+                <button type="button" class="filter-tab" data-filter="aktif">Aktif</button>
+                <button type="button" class="filter-tab" data-filter="ditolak">Ditolak / Nonaktif</button>
+            </div>
+            <input type="search" id="adminSearchInput" class="search-input" placeholder="Cari NPSN, nama guru, sekolah, kota...">
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>NPSN</th>
+                        <th>Guru &amp; Sekolah</th>
+                        <th>Wilayah</th>
+                        <th>WhatsApp</th>
+                        <th>Bukti Donasi</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="adminLoading" class="loading-overlay">
+        <div class="spinner"></div>
+        <div id="adminLoadingText" style="margin-top: 12px; font-weight: 600; color: var(--primary);">Memuat...</div>
+    </div>
+
+    <div id="adminDialogModal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3 id="dialogTitle">Konfirmasi</h3>
+            <p id="dialogMessage"></p>
+            <div class="modal-actions">
+                <button type="button" id="dialogOkBtn" class="btn btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHdMVhWO1tYoryYFKYgDqZIMIFDC2rLyFi-V7nvZAu0Rs5ZG-eWcmXvkCNj0QANSaA/exec';
+            const ADMIN_SESSION_KEY = 'bangbin_admin_key_v1';
+
+            let allUsers = [];
+            let activeFilter = 'all';
+
+            function escapeHtml(val) {
+                return String(val ?? '')
+                    .replaceAll('&', '&amp;')
+                    .replaceAll('<', '&lt;')
+                    .replaceAll('>', '&gt;')
+                    .replaceAll('"', '&quot;')
+                    .replaceAll("'", '&#39;');
+            }
+
+            function setLoading(show, text = 'Memproses...') {
+                const el = document.getElementById('adminLoading');
+                const label = document.getElementById('adminLoadingText');
+                if (label) label.textContent = text;
+                el?.classList.toggle('show', Boolean(show));
+            }
+
+            function showDialog(title, message) {
+                setLoading(false);
+                return new Promise((resolve) => {
+                    const modal = document.getElementById('adminDialogModal');
+                    const titleEl = document.getElementById('dialogTitle');
+                    const msgEl = document.getElementById('dialogMessage');
+                    const okBtn = document.getElementById('dialogOkBtn');
+                    titleEl.textContent = title;
+                    msgEl.textContent = message;
+                    modal.classList.add('show');
+                    okBtn.addEventListener('click', () => {
+                        modal.classList.remove('show');
+                        resolve();
+                    }, { once: true });
+                });
+            }
+
+            async function callAdminApi(payload) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 15000);
+                let res;
+                try {
+                    res = await fetch(APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload),
+                        redirect: 'follow',
+                        signal: controller.signal
+                    });
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        throw new Error('Koneksi ke server habis waktu (timeout). Silakan coba lagi.');
+                    }
+                    throw err;
+                } finally {
+                    clearTimeout(timer);
+                }
+                const text = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch {
+                    throw new Error('Respons server tidak valid. Pastikan Apps Script sudah di-deploy versi terbaru.');
+                }
+                if (!res.ok || data.status !== 'success') {
+                    throw new Error(data.message || 'Permintaan admin gagal.');
+                }
+                return data;
+            }
+
+            function getAdminKey() {
+                return sessionStorage.getItem(ADMIN_SESSION_KEY) || '';
+            }
+
+            function setLoggedInView(isLoggedIn) {
+                document.getElementById('adminLoginGate').style.display = isLoggedIn ? 'none' : 'flex';
+                document.getElementById('adminDashboard').style.display = isLoggedIn ? 'block' : 'none';
+                document.getElementById('btnRefreshUsers').style.display = isLoggedIn ? 'inline-flex' : 'none';
+                document.getElementById('btnAdminLogout').style.display = isLoggedIn ? 'inline-flex' : 'none';
+            }
+
+            function normalizeStatusKey(status) {
+                const s = String(status || '').trim().toLowerCase();
+                if (s === 'aktif') return 'aktif';
+                if (s === 'belum lengkap') return 'incomplete';
+                return 'ditolak';
+            }
+
+            function renderStats() {
+                let incomplete = 0, active = 0, rejected = 0;
+                allUsers.forEach((u) => {
+                    const key = normalizeStatusKey(u.status);
+                    if (key === 'incomplete') incomplete++;
+                    else if (key === 'aktif') active++;
+                    else rejected++;
+                });
+                document.getElementById('statTotal').textContent = String(allUsers.length);
+                document.getElementById('statIncomplete').textContent = String(incomplete);
+                document.getElementById('statActive').textContent = String(active);
+                document.getElementById('statRejected').textContent = String(rejected);
+            }
+
+            function renderTable() {
+                const tbody = document.getElementById('adminUsersBody');
+                const query = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+
+                const filtered = allUsers.filter((u) => {
+                    const key = normalizeStatusKey(u.status);
+                    if (activeFilter !== 'all' && key !== activeFilter) return false;
+                    if (!query) return true;
+                    const haystack = `${u.npsn} ${u.namaGuru} ${u.namaSekolah} ${u.kabupatenKota} ${u.provinsi} ${u.whatsapp}`.toLowerCase();
+                    return haystack.includes(query);
+                });
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Tidak ada data pengguna yang sesuai.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map((u) => {
+                    const key = normalizeStatusKey(u.status);
+                    const badgeClass = `badge-${key}`;
+                    const safeNpsn = escapeHtml(u.npsn);
+                    const waHref = u.whatsappLink ? escapeHtml(u.whatsappLink) : '';
+                    const proofHref = u.buktiDonasiUrl ? escapeHtml(u.buktiDonasiUrl) : '';
+
+                    return `
+                        <tr>
+                            <td style="white-space: nowrap; font-variant-numeric: tabular-nums;">${escapeHtml(u.timestamp)}</td>
+                            <td style="font-weight: 700; font-variant-numeric: tabular-nums;">${safeNpsn}</td>
+                            <td>
+                                <div style="font-weight: 600;">${escapeHtml(u.namaGuru)}</div>
+                                <div style="color: var(--muted); font-size: 0.78rem;">${escapeHtml(u.namaSekolah)}</div>
+                            </td>
+                            <td>
+                                <div>${escapeHtml(u.kabupatenKota)}</div>
+                                <div style="color: var(--muted); font-size: 0.78rem;">${escapeHtml(u.provinsi)}</div>
+                            </td>
+                            <td>
+                                ${waHref
+                                    ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fa-brands fa-whatsapp" style="color:#16a34a;"></i> ${escapeHtml(u.whatsapp)}</a>`
+                                    : escapeHtml(u.whatsapp)}
+                            </td>
+                            <td>
+                                ${proofHref
+                                    ? `<a href="${proofHref}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i class="fa-solid fa-image" style="color:var(--primary);"></i> Lihat Bukti</a>`
+                                    : '<span style="color: var(--muted);">-</span>'}
+                            </td>
+                            <td><span class="badge ${badgeClass}">${escapeHtml(u.status)}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            async function loadUsers() {
+                setLoading(true, 'Mengambil daftar pendaftar...');
+                try {
+                    const res = await callAdminApi({
+                        action: 'admin_list',
+                        adminKey: getAdminKey()
+                    });
+                    allUsers = Array.isArray(res.users) ? res.users : [];
+                    renderStats();
+                    renderTable();
+                } catch (err) {
+                    await showDialog('Gagal Memuat Data', err.message);
+                } finally {
+                    setLoading(false);
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', async () => {
+                document.getElementById('toggleAdminPwd')?.addEventListener('click', () => {
+                    const input = document.getElementById('adminPasswordInput');
+                    const icon = document.querySelector('#toggleAdminPwd i');
+                    if (!input) return;
+                    const show = input.type === 'password';
+                    input.type = show ? 'text' : 'password';
+                    if (icon) icon.className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+                });
+
+                document.getElementById('formAdminLogin')?.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const pwd = document.getElementById('adminPasswordInput')?.value || '';
+                    if (!pwd) return;
+
+                    setLoading(true, 'Memverifikasi akses admin...');
+                    try {
+                        await callAdminApi({ action: 'admin_login', adminKey: pwd });
+                        sessionStorage.setItem(ADMIN_SESSION_KEY, pwd);
+                        e.target.reset();
+                        setLoggedInView(true);
+                        await loadUsers();
+                    } catch (err) {
+                        setLoading(false);
+                        const input = document.getElementById('adminPasswordInput');
+                        if (input) {
+                            input.value = '';
+                            input.focus();
+                        }
+                        await showDialog('Login Admin Gagal', err.message);
+                    } finally {
+                        setLoading(false);
+                    }
+                });
+
+                document.getElementById('btnRefreshUsers')?.addEventListener('click', loadUsers);
+                document.getElementById('btnAdminLogout')?.addEventListener('click', () => {
+                    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+                    allUsers = [];
+                    setLoggedInView(false);
+                });
+
+                document.querySelectorAll('.filter-tab').forEach((tab) => {
+                    tab.addEventListener('click', () => {
+                        document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        activeFilter = tab.getAttribute('data-filter') || 'all';
+                        renderTable();
+                    });
+                });
+
+                document.getElementById('adminSearchInput')?.addEventListener('input', renderTable);
+                if (getAdminKey()) {
+                    setLoggedInView(true);
+                    await loadUsers();
+                } else {
+                    setLoggedInView(false);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

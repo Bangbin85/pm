@@ -9,10 +9,14 @@ function memuatModulNilai() {
         setupEventNilai();
         isNilaiEventsInitialized = true;
     }
+    const select = document.getElementById('pilihMapelSection');
+    if (select && select.value) {
+        return renderTabelNilaiPelajaran(select.value);
+    }
 }
 
 function setupEventNilai() {
-    document.getElementById('pilihMapelSection').addEventListener('change', (e) => {
+    document.getElementById('pilihMapelSection').addEventListener('change', async (e) => {
         const mapelId = e.target.value;
         const wadah = document.getElementById('lembarPenilaianMapel');
         if (!mapelId) {
@@ -21,12 +25,23 @@ function setupEventNilai() {
             return;
         }
         wadah.style.display = 'block';
-        renderTabelNilaiPelajaran(mapelId);
+        await renderTabelNilaiPelajaran(mapelId);
     });
 }
 
-function renderTabelNilaiPelajaran(mapelId) {
-    const dataRapor = loadData();
+function isAgamaCocokNilai(agamaSiswa, agamaMapel) {
+    if (!agamaSiswa || !agamaMapel) return false;
+    const s = agamaSiswa.trim().toLowerCase();
+    const m = agamaMapel.trim().toLowerCase();
+    if (s === m) return true;
+    if ((s === 'kristen' && m === 'protestan') || (s === 'protestan' && m === 'kristen')) return true;
+    if ((s === 'katolik' && m === 'katholik') || (s === 'katholik' && m === 'katolik')) return true;
+    return false;
+}
+
+async function renderTabelNilaiPelajaran(mapelId) {
+    const dataRapor = await loadData();
+    if (document.getElementById('pilihMapelSection').value !== mapelId) return;
     const kelasAktif = dataRapor.infoDasar?.kelasAktif || 'kelas-1';
     let dataSiswa = dataRapor.dataSiswa || []; 
     
@@ -36,7 +51,7 @@ function renderTabelNilaiPelajaran(mapelId) {
     const agamaMapelIni = mapelIni ? mapelIni.agama : null;
     
     if (agamaMapelIni) {
-        dataSiswa = dataSiswa.filter(siswa => siswa.agama === agamaMapelIni);
+        dataSiswa = dataSiswa.filter(siswa => isAgamaCocokNilai(siswa.agama, agamaMapelIni));
     }
 
     let tujuanPembelajaran = dataRapor.tujuanPembelajaran?.[kelasAktif]?.[mapelId] || 
@@ -84,14 +99,14 @@ function renderTabelNilaiPelajaran(mapelId) {
     // 2. HEADER TABEL DINAMIS
     tujuanPembelajaran.forEach((tp, index) => {
         const bobotTPValue = pembobotanMapel.tp?.[tp.id] ?? 1;
-        html += `<th style="padding: 10px; border: 1px solid #ddd; width: 7%;" title="${tp.deskripsi}">
+        html += `<th style="padding: 10px; border: 1px solid #ddd; width: 7%;" title="${escapeHtml(tp.deskripsi)}">
                     TP ${index + 1}<br>
-                    <input type="number" class="header-input-tp" data-tp-id="${tp.id}" value="${bobotTPValue}" style="width: 40px; text-align: center; margin-top: 5px; color: #333; font-weight: bold; border-radius:4px; border:none; padding: 2px;" title="Bobot TP ${index + 1}">
+                    <input type="number" min="0" step="any" class="header-input-tp" data-tp-id="${tp.id}" value="${bobotTPValue}" style="width: 40px; text-align: center; margin-top: 5px; color: #333; font-weight: bold; border-radius:4px; border:none; padding: 2px;" title="Bobot TP ${index + 1}">
                  </th>`;
     });
 
-    html += `           <th style="padding: 10px; border: 1px solid #ddd; width: 5%; background: rgba(0,0,0,0.1);">(RR)<br><input type="number" id="bobotRR_SPA" value="${bobotRRValue}" style="width: 40px; text-align: center; margin-top: 5px; color: #333; font-weight: bold; border-radius:4px; border:none; padding: 2px;" title="Bobot Rata-rata"></th>
-                        <th style="padding: 10px; border: 1px solid #ddd; width: 6%;">PAS<br><input type="number" id="bobotPAS_SPA" value="${bobotPASValue}" style="width: 40px; text-align: center; margin-top: 5px; color: #333; font-weight: bold; border-radius:4px; border:none; padding: 2px;" title="Bobot PAS"></th>
+    html += `           <th style="padding: 10px; border: 1px solid #ddd; width: 5%; background: rgba(0,0,0,0.1);">(RR)<br><input type="number" min="0" step="any" id="bobotRR_SPA" value="${bobotRRValue}" style="width: 40px; text-align: center; margin-top: 5px; color: #333; font-weight: bold; border-radius:4px; border:none; padding: 2px;" title="Bobot Rata-rata"></th>
+                        <th style="padding: 10px; border: 1px solid #ddd; width: 6%;">PAS<br><input type="number" min="0" step="any" id="bobotPAS_SPA" value="${bobotPASValue}" style="width: 40px; text-align: center; margin-top: 5px; color: #333; font-weight: bold; border-radius:4px; border:none; padding: 2px;" title="Bobot PAS"></th>
                         <th style="padding: 10px; border: 1px solid #ddd; width: 5%; background: rgba(0,0,0,0.2);">R</th>
                         <th style="padding: 10px; border: 1px solid #ddd; text-align: left; width: 18%;">Capaian MAX</th>
                         <th style="padding: 10px; border: 1px solid #ddd; text-align: left; width: 18%;">Capaian MIN</th>
@@ -106,13 +121,13 @@ function renderTabelNilaiPelajaran(mapelId) {
                     <td style="padding: 8px; border: 1px solid #ddd; font-weight: 500;">${siswa.nama}</td>`;
         
         tujuanPembelajaran.forEach(tp => {
-            const nilaiTersimpan = dataRapor.nilai?.[siswa.id]?.[kelasAktif]?.[mapelId]?.[tp.id] || '';
+            const nilaiTersimpan = dataRapor.nilai?.[siswa.id]?.[kelasAktif]?.[mapelId]?.[tp.id] ?? '';
             html += `<td style="padding: 0; border: 1px solid #ddd; text-align: center; background-color: #f8faff;">
                         <input type="number" min="0" max="100" value="${nilaiTersimpan}" data-siswa-id="${siswa.id}" data-tp-id="${tp.id}" class="nilai-tp-spa" style="width: 100%; height: 100%; min-height: 35px; text-align: center; border: none; background: transparent; padding: 5px; font-family: inherit;">
                      </td>`;
         });
         
-        const nilaiPasTersimpan = dataRapor.nilai?.[siswa.id]?.[kelasAktif]?.[mapelId]?.['pas'] || '';
+        const nilaiPasTersimpan = dataRapor.nilai?.[siswa.id]?.[kelasAktif]?.[mapelId]?.['pas'] ?? '';
         html += `   <td id="rata-rata-${siswa.id}" style="padding: 8px; border: 1px solid #ddd; text-align: center; font-weight: 600; color: #64748b; background: #f1f5f9;"></td>
                     <td style="padding: 0; border: 1px solid #ddd; text-align: center; background-color: #fef9c3;">
                         <input type="number" min="0" max="100" value="${nilaiPasTersimpan}" data-siswa-id="${siswa.id}" class="nilai-pas-spa" style="width: 100%; height: 100%; min-height: 35px; text-align: center; border: none; background: transparent; padding: 5px; font-family: inherit;">
@@ -147,13 +162,14 @@ function renderTabelNilaiPelajaran(mapelId) {
     });
 
     // B. LOGIKA PERHITUNGAN REAL-TIME
-    const updateTampilan = (siswaId) => {
-        const hitung = hitungStatistikUntukSiswaSPA(siswaId, mapelId, loadData(), tujuanPembelajaran);
+    const updateTampilan = siswaId => {
+        const hitung = hitungStatistikUntukSiswaSPA(siswaId, mapelId, dataRapor, tujuanPembelajaran);
         document.getElementById(`rata-rata-${siswaId}`).innerText = hitung.rataRata;
         document.getElementById(`r-${siswaId}`).innerText = hitung.nilaiR;
         document.getElementById(`max-${siswaId}`).innerText = hitung.deskripsiMax;
         document.getElementById(`min-${siswaId}`).innerText = hitung.deskripsiMin;
     };
+
     const hitungUlangSemua = () => dataSiswa.forEach(s => updateTampilan(s.id));
 
     wadah.querySelectorAll('.nilai-tp-spa, .nilai-pas-spa').forEach(inp => {
@@ -166,12 +182,17 @@ function renderTabelNilaiPelajaran(mapelId) {
 
     // C. FITUR SIMPAN
     document.getElementById('btnSimpanNilaiSpa').addEventListener('click', async () => {
+        const tidakValid = wadah.querySelector('input[type="number"]:invalid');
+        if (tidakValid) {
+            tidakValid.reportValidity();
+            return;
+        }
         const btn = document.getElementById('btnSimpanNilaiSpa');
         const oriHtml = btn.innerHTML;
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
         btn.disabled = true;
 
-        const dRapor = loadData();
+        const dRapor = await loadData();
         if (!dRapor.nilai) dRapor.nilai = {};
         
         dataSiswa.forEach(siswa => {
@@ -203,21 +224,21 @@ function renderTabelNilaiPelajaran(mapelId) {
         if (!dRapor.pembobotan) dRapor.pembobotan = {};
         if (!dRapor.pembobotan[kelasAktif]) dRapor.pembobotan[kelasAktif] = {};
         const pembobotanToSave = {
-            rr: parseFloat(wadah.querySelector('#bobotRR_SPA').value) || 1,
-            pas: parseFloat(wadah.querySelector('#bobotPAS_SPA').value) || 1,
+            rr: Number(wadah.querySelector('#bobotRR_SPA').value),
+            pas: Number(wadah.querySelector('#bobotPAS_SPA').value),
             tp: {}
         };
         wadah.querySelectorAll('.header-input-tp').forEach(input => {
-            pembobotanToSave.tp[input.dataset.tpId] = parseFloat(input.value) || 1;
+            pembobotanToSave.tp[input.dataset.tpId] = Number(input.value);
         });
         dRapor.pembobotan[kelasAktif][mapelId] = pembobotanToSave;
 
-        saveData(dRapor);
+        await saveData(dRapor);
         btn.innerHTML = oriHtml;
         btn.disabled = false;
         
         if (typeof showModal === 'function') {
-            showModal({ title: 'Tersimpan', message: 'Seluruh nilai dan pembobotan mapel telah berhasil disimpan.', type: 'success' });
+            await showModal({ title: 'Tersimpan', message: 'Seluruh nilai dan pembobotan mapel telah berhasil disimpan.', type: 'success' });
         }
     });
 
@@ -290,7 +311,7 @@ function renderTabelNilaiPelajaran(mapelId) {
                 
                 hitungUlangSemua();
                 if (typeof showModal === 'function') {
-                    showModal({ title: 'Impor Berhasil', message: `${updatedCount} baris data siswa berhasil dibaca dari Excel. <b>Jangan lupa klik Simpan.</b>`, type: 'success' });
+                    await showModal({ title: 'Impor Berhasil', message: `${updatedCount} baris data siswa berhasil dibaca dari Excel. <b>Jangan lupa klik Simpan.</b>`, type: 'success' });
                 }
             } catch (error) { 
                 alert('Gagal memproses file Excel: ' + error.message); 
@@ -302,8 +323,8 @@ function renderTabelNilaiPelajaran(mapelId) {
     });
 
     // F. FITUR ATUR PREDIKAT MAPEL
-    document.getElementById('btnPredikatSpa').addEventListener('click', () => {
-        const currentData = loadData();
+    document.getElementById('btnPredikatSpa').addEventListener('click', async () => {
+        const currentData = await loadData();
         // Fallback default jika tidak ada di bangbin_uhuuyy
         const defaultPredikatLocal = [
             { dari: 90, sampai: 100, predikat: 'Sangat Baik' }, { dari: 71, sampai: 89, predikat: 'Baik' },
@@ -328,7 +349,7 @@ function renderTabelNilaiPelajaran(mapelId) {
                                 <div class="predikat-row" style="display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; margin-bottom: 10px; align-items: center;">
                                     <input type="number" class="form-control kompak p-dari" value="${p.dari}" required placeholder="Min">
                                     <input type="number" class="form-control kompak p-sampai" value="${p.sampai}" required placeholder="Max">
-                                    <input type="text" class="form-control kompak p-teks" value="${p.predikat}" required placeholder="Misal: Sangat Baik">
+                                    <input type="text" class="form-control kompak p-teks" value="${escapeHtml(p.predikat)}" required placeholder="Misal: Sangat Baik">
                                 </div>`;
         });
 
@@ -345,7 +366,7 @@ function renderTabelNilaiPelajaran(mapelId) {
         document.getElementById('modalPredikatSpaContainer').innerHTML = predikatHtml;
 
         // Tangkap Submit Predikat
-        document.getElementById('formKustomPredikat').addEventListener('submit', (e) => {
+        document.getElementById('formKustomPredikat').addEventListener('submit', async (e) => {
             e.preventDefault();
             const newPredikat = [];
             document.querySelectorAll('#modalKustomPredikat .predikat-row').forEach(row => {
@@ -356,16 +377,17 @@ function renderTabelNilaiPelajaran(mapelId) {
                 });
             });
 
-            const dRapor = loadData();
+            const dRapor = await loadData();
             if (!dRapor.predikat) dRapor.predikat = {};
             dRapor.predikat[mapelId] = newPredikat;
-            saveData(dRapor);
+            dataRapor.predikat = dRapor.predikat;
+            await saveData(dRapor);
             
             document.getElementById('modalKustomPredikat').remove();
             hitungUlangSemua(); // Update deskripsi Max/Min otomatis di tabel
             
             if (typeof showModal === 'function') {
-                showModal({ title: 'Berhasil', message: 'Predikat mapel berhasil diperbarui.', type: 'success' });
+                await showModal({ title: 'Berhasil', message: 'Predikat mapel berhasil diperbarui.', type: 'success' });
             }
         });
     });

@@ -2,7 +2,7 @@
 // BANGBIN SPA MODUL: MANAJEMEN DATA SISWA
 // =================================================================
 
-const agamaOptionsSiswa = ["Islam", "Kristen", "Katholik", "Hindu", "Budha", "Konghucu"];
+const agamaOptionsSiswa = ["Islam", "Kristen", "Protestan", "Katholik", "Katolik", "Hindu", "Budha", "Konghucu"];
 const kelaminOptionsSiswa = ["Laki-laki", "Perempuan"];
 const fieldsSiswa = [
     'nis', 'nisn', 'nama', 'kelamin', 'ttl', 'agama', 'alamatJalan', 'kelurahan', 'kecamatan', 'kota', 'provinsi',
@@ -11,8 +11,8 @@ const fieldsSiswa = [
     'golonganDarah', 'tinggiBadan', 'beratBadan'
 ];
 
-function memuatModulSiswa() {
-    renderSiswaTabel();
+async function memuatModulSiswa() {
+    await renderSiswaTabel();
 }
 
 function createDropdownCellSiswa(options, selectedValue, fieldName) {
@@ -40,8 +40,8 @@ function createDropdownCellSiswa(options, selectedValue, fieldName) {
     return cell;
 }
 
-function renderSiswaTabel() {
-    const dataRapor = typeof loadData === 'function' ? loadData() : { dataSiswa: [] };
+async function renderSiswaTabel() {
+    const dataRapor = typeof loadData === 'function' ? await loadData() : { dataSiswa: [] };
     const tabelBody = document.getElementById('tabelSiswaBody');
     if (!tabelBody) return;
     
@@ -52,7 +52,7 @@ function renderSiswaTabel() {
     for (let i = 0; i < rowCount; i++) {
         const siswa = dataSiswa[i] || {};
         const row = document.createElement('tr');
-        row.dataset.index = i;
+        row.dataset.siswaId = siswa.id || '';
         row.innerHTML = `<td style="text-align:center;">${i + 1}</td>`;
         
         fieldsSiswa.forEach(field => {
@@ -86,16 +86,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const originalHTML = saveButton.innerHTML;
             saveButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
             
-            const dataRapor = typeof loadData === 'function' ? loadData() : { dataSiswa: [] };
+            const dataRapor = typeof loadData === 'function' ? await loadData() : { dataSiswa: [] };
             let dataSiswaBaru = [];
             const tabelBody = document.getElementById('tabelSiswaBody');
             const rows = tabelBody.querySelectorAll('tr');
             
-            rows.forEach((row, index) => {
-                const idSiswa = (dataRapor.dataSiswa && dataRapor.dataSiswa[index] && dataRapor.dataSiswa[index].id) 
-                    ? dataRapor.dataSiswa[index].id 
-                    : 'siswa-' + Date.now() + Math.random().toString(36).substring(2,8);
-                
+            rows.forEach(row => {
+                const idSiswa = row.dataset.siswaId || 'siswa-' + Date.now() + Math.random().toString(36).substring(2,8);
                 const siswa = { id: idSiswa };
                 let isEmpty = true;
                 
@@ -121,13 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             
             dataRapor.dataSiswa = dataSiswaBaru;
-            if (typeof saveData === 'function') saveData(dataRapor);
+            if (typeof saveData === 'function') await saveData(dataRapor);
             
             saveButton.innerHTML = originalHTML;
             if (typeof showModal === 'function') {
                 await showModal({ title: 'Tersimpan', message: 'Perubahan data siswa berhasil disimpan!', type: 'success' });
             }
-            renderSiswaTabel();
+            await renderSiswaTabel();
         });
     }
 
@@ -183,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     }
 
-                    const dataRapor = typeof loadData === 'function' ? loadData() : { dataSiswa: [] };
+                    const dataRapor = typeof loadData === 'function' ? await loadData() : { dataSiswa: [] };
                     const existingStudents = dataRapor.dataSiswa || [];
                     
                     const mapConfig = {
@@ -243,11 +240,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
 
                     dataRapor.dataSiswa = importedSiswa;
-                    if (typeof saveData === 'function') saveData(dataRapor);
+                    if (typeof saveData === 'function') await saveData(dataRapor);
                     
                     if (typeof showModal === 'function') await showModal({ title: 'Berhasil', message: `Berhasil mengimpor ${importedSiswa.length} data siswa!`, type: 'success' });
                     
-                    renderSiswaTabel();
+                    await renderSiswaTabel();
                     
                 } catch (error) {
                     console.error(error);

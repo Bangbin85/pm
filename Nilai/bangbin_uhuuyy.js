@@ -1,6 +1,673 @@
-// =================================================================
-// BANGBIN
-// 081310051985
-// =================================================================
+const DB_NAME = 'BangbinDB';
+const DB_VERSION = 1;
+const STORE_NAME = 'raporStore';
+const STORAGE_KEY = 'dataRaporSD';
 
-const _0x2433ae=_0x9978;(function(_0x5df6de,_0x30ade9){const _0x3fbb1a=_0x9978,_0x1f1209=_0x5df6de();while(!![]){try{const _0x49c339=parseInt(_0x3fbb1a(0x1b9))/0x1+-parseInt(_0x3fbb1a(0x1a8))/0x2+parseInt(_0x3fbb1a(0x1af))/0x3*(parseInt(_0x3fbb1a(0x141))/0x4)+parseInt(_0x3fbb1a(0x1c8))/0x5+-parseInt(_0x3fbb1a(0x1dc))/0x6*(-parseInt(_0x3fbb1a(0x1d2))/0x7)+parseInt(_0x3fbb1a(0x2d3))/0x8*(-parseInt(_0x3fbb1a(0x197))/0x9)+parseInt(_0x3fbb1a(0x189))/0xa;if(_0x49c339===_0x30ade9)break;else _0x1f1209['push'](_0x1f1209['shift']());}catch(_0x2d5add){_0x1f1209['push'](_0x1f1209['shift']());}}}(_0x496a,0xa33db));const STORAGE_KEY=_0x2433ae(0x319),showModal=_0x1b0b83=>{const _0x5355b4=_0x2433ae,{title:_0x581086,message:_0x109bef,type:type=_0x5355b4(0x13f),confirmText:confirmText='OK',cancelText:cancelText=_0x5355b4(0x22e),showCancelButton:showCancelButton=![]}=_0x1b0b83,_0x385e1b=document[_0x5355b4(0x140)](_0x5355b4(0x28e));if(!_0x385e1b)return console[_0x5355b4(0x1c2)](_0x5355b4(0x2a4)),Promise[_0x5355b4(0x1c0)](![]);const _0x2ae93a=document[_0x5355b4(0x140)]('modalActionTitle'),_0x385ebd=document[_0x5355b4(0x140)](_0x5355b4(0x2e7)),_0x2ab70d=document['getElementById'](_0x5355b4(0x22d)),_0xb9a44e=document[_0x5355b4(0x140)](_0x5355b4(0x32e)),_0x91199=document[_0x5355b4(0x140)]('actionCancelBtn'),_0x41ee91=document[_0x5355b4(0x140)](_0x5355b4(0x256));_0x2ae93a[_0x5355b4(0x181)]=_0x581086,_0x385ebd[_0x5355b4(0x17e)]=_0x109bef,_0xb9a44e['textContent']=confirmText,_0x91199[_0x5355b4(0x181)]=cancelText,_0x2ab70d[_0x5355b4(0x16b)]=_0x5355b4(0x229),_0xb9a44e[_0x5355b4(0x16b)]='action-button';switch(type){case _0x5355b4(0x2ce):_0x2ab70d[_0x5355b4(0x253)][_0x5355b4(0x240)](_0x5355b4(0x1dd)),_0xb9a44e[_0x5355b4(0x253)]['add']('primary');break;case'error':_0x2ab70d[_0x5355b4(0x253)]['add'](_0x5355b4(0x2f2)),_0xb9a44e[_0x5355b4(0x253)]['add'](_0x5355b4(0x1d7));break;case _0x5355b4(0x13f):default:_0x2ab70d[_0x5355b4(0x253)][_0x5355b4(0x240)](_0x5355b4(0x187)),_0xb9a44e[_0x5355b4(0x253)][_0x5355b4(0x240)](_0x5355b4(0x275));break;}return _0x91199[_0x5355b4(0x198)][_0x5355b4(0x210)]=showCancelButton?_0x5355b4(0x290):'none',_0x385e1b[_0x5355b4(0x253)][_0x5355b4(0x240)](_0x5355b4(0x1f0)),new Promise(_0x30bf80=>{const _0x46eb9d=_0x5355b4,_0x438352=()=>{const _0x521d21=_0x9978;_0xb9a44e[_0x521d21(0x2e2)](_0x521d21(0x281),_0x1d25a8),_0x91199[_0x521d21(0x2e2)](_0x521d21(0x281),_0x42e550),_0x41ee91[_0x521d21(0x2e2)](_0x521d21(0x281),_0x42e550),_0x385e1b[_0x521d21(0x2e2)](_0x521d21(0x281),_0x231fe5);},_0x1d25a8=()=>{const _0x488c93=_0x9978;_0x385e1b[_0x488c93(0x253)][_0x488c93(0x312)](_0x488c93(0x1f0)),_0x438352(),_0x30bf80(!![]);},_0x42e550=()=>{const _0x565d8a=_0x9978;_0x385e1b[_0x565d8a(0x253)][_0x565d8a(0x312)](_0x565d8a(0x1f0)),_0x438352(),_0x30bf80(![]);},_0x231fe5=_0x2f3d07=>{const _0x3d0255=_0x9978;_0x2f3d07[_0x3d0255(0x2af)]===_0x385e1b&&_0x42e550();};_0xb9a44e[_0x46eb9d(0x25d)](_0x46eb9d(0x281),_0x1d25a8),_0x91199[_0x46eb9d(0x25d)](_0x46eb9d(0x281),_0x42e550),_0x41ee91[_0x46eb9d(0x25d)](_0x46eb9d(0x281),_0x42e550),_0x385e1b[_0x46eb9d(0x25d)](_0x46eb9d(0x281),_0x231fe5);});},TP_DEFAULT_MASTER={'kelas-1':{'mapel-2':[{'id':'tp-k1-m2-1','deskripsi':_0x2433ae(0x270)},{'id':_0x2433ae(0x325),'deskripsi':'Aturan\x20dan\x20Norma\x20dalam\x20Keluarga.'},{'id':_0x2433ae(0x231),'deskripsi':_0x2433ae(0x1df)},{'id':_0x2433ae(0x149),'deskripsi':_0x2433ae(0x309)},{'id':_0x2433ae(0x203),'deskripsi':_0x2433ae(0x2ca)},{'id':'tp-k1-m2-6','deskripsi':_0x2433ae(0x1a7)},{'id':_0x2433ae(0x2a0),'deskripsi':_0x2433ae(0x23f)},{'id':'tp-k1-m2-8','deskripsi':_0x2433ae(0x22c)}],'mapel-3':[{'id':_0x2433ae(0x195),'deskripsi':_0x2433ae(0x213)},{'id':_0x2433ae(0x307),'deskripsi':_0x2433ae(0x2fd)},{'id':_0x2433ae(0x1bf),'deskripsi':_0x2433ae(0x2e8)},{'id':_0x2433ae(0x2d7),'deskripsi':_0x2433ae(0x277)},{'id':'tp-k1-m3-5','deskripsi':_0x2433ae(0x2a5)},{'id':_0x2433ae(0x156),'deskripsi':_0x2433ae(0x31d)},{'id':_0x2433ae(0x16e),'deskripsi':'Penulisan\x20Nama\x20dan\x20Kata\x20Sederhana.'},{'id':_0x2433ae(0x221),'deskripsi':'Aktivitas\x20Berbicara\x20di\x20Depan\x20Kelas.'},{'id':_0x2433ae(0x2e5),'deskripsi':_0x2433ae(0x154)},{'id':'tp-k1-m3-10','deskripsi':_0x2433ae(0x2b5)}],'mapel-4':[{'id':_0x2433ae(0x29f),'deskripsi':_0x2433ae(0x2f9)},{'id':_0x2433ae(0x255),'deskripsi':_0x2433ae(0x236)},{'id':'tp-k1-m4-3','deskripsi':_0x2433ae(0x22f)},{'id':_0x2433ae(0x2b2),'deskripsi':_0x2433ae(0x266)},{'id':_0x2433ae(0x251),'deskripsi':_0x2433ae(0x1b1)},{'id':_0x2433ae(0x1ec),'deskripsi':_0x2433ae(0x31c)},{'id':_0x2433ae(0x1fc),'deskripsi':_0x2433ae(0x245)},{'id':_0x2433ae(0x16c),'deskripsi':'Dasar\x20Pengolahan\x20Data.'},{'id':_0x2433ae(0x2a1),'deskripsi':_0x2433ae(0x148)},{'id':_0x2433ae(0x31f),'deskripsi':_0x2433ae(0x317)}]},'kelas-2':{'mapel-2':[{'id':_0x2433ae(0x1ba),'deskripsi':'Pengenalan\x20Makna\x20Bendera\x20dan\x20Lagu\x20Kebangsaan.'},{'id':_0x2433ae(0x18b),'deskripsi':_0x2433ae(0x250)},{'id':'tp-k2-m2-3','deskripsi':_0x2433ae(0x1df)},{'id':_0x2433ae(0x2da),'deskripsi':_0x2433ae(0x309)},{'id':_0x2433ae(0x220),'deskripsi':'Pengenalan\x20Identitas\x20Diri.'},{'id':_0x2433ae(0x184),'deskripsi':'Perbedaan\x20sebagai\x20Identitas\x20Persatuan.'},{'id':_0x2433ae(0x300),'deskripsi':_0x2433ae(0x23f)},{'id':_0x2433ae(0x1e3),'deskripsi':_0x2433ae(0x22c)}],'mapel-3':[{'id':_0x2433ae(0x15b),'deskripsi':_0x2433ae(0x213)},{'id':_0x2433ae(0x335),'deskripsi':'Membaca\x20suku\x20kata\x20dan\x20kata\x20sederhana.'},{'id':_0x2433ae(0x2f5),'deskripsi':_0x2433ae(0x2e8)},{'id':_0x2433ae(0x2d8),'deskripsi':'Pengenalan\x20Suku\x20Kata.'},{'id':_0x2433ae(0x2a3),'deskripsi':_0x2433ae(0x2a5)},{'id':_0x2433ae(0x310),'deskripsi':_0x2433ae(0x31d)},{'id':'tp-k2-m3-7','deskripsi':_0x2433ae(0x14e)},{'id':_0x2433ae(0x1c1),'deskripsi':_0x2433ae(0x1e7)},{'id':_0x2433ae(0x218),'deskripsi':_0x2433ae(0x154)},{'id':_0x2433ae(0x142),'deskripsi':_0x2433ae(0x2b5)}],'mapel-4':[{'id':_0x2433ae(0x2fc),'deskripsi':_0x2433ae(0x2f9)},{'id':_0x2433ae(0x26a),'deskripsi':_0x2433ae(0x236)},{'id':'tp-k2-m4-3','deskripsi':'Pengenalan\x20Pola.'},{'id':_0x2433ae(0x2a7),'deskripsi':_0x2433ae(0x266)},{'id':'tp-k2-m4-5','deskripsi':'Pengukuran\x20Waktu.'},{'id':'tp-k2-m4-6','deskripsi':_0x2433ae(0x31c)},{'id':'tp-k2-m4-7','deskripsi':_0x2433ae(0x245)},{'id':_0x2433ae(0x315),'deskripsi':_0x2433ae(0x179)},{'id':_0x2433ae(0x20f),'deskripsi':_0x2433ae(0x148)}]},'kelas-3':{'mapel-2':[{'id':'tp-k3-m2-1','deskripsi':_0x2433ae(0x270)},{'id':_0x2433ae(0x16d),'deskripsi':_0x2433ae(0x250)},{'id':_0x2433ae(0x26b),'deskripsi':_0x2433ae(0x1df)},{'id':_0x2433ae(0x238),'deskripsi':_0x2433ae(0x309)},{'id':'tp-k3-m2-5','deskripsi':'Pengenalan\x20Identitas\x20Diri.'},{'id':'tp-k3-m2-6','deskripsi':_0x2433ae(0x1a7)},{'id':_0x2433ae(0x30e),'deskripsi':_0x2433ae(0x23f)},{'id':_0x2433ae(0x304),'deskripsi':'Kepedulian\x20dan\x20Tanggung\x20Jawab\x20terhadap\x20Lingkungan.'}],'mapel-3':[{'id':_0x2433ae(0x2c3),'deskripsi':_0x2433ae(0x1e9)},{'id':'tp-k3-m3-2','deskripsi':_0x2433ae(0x15d)},{'id':_0x2433ae(0x329),'deskripsi':_0x2433ae(0x268)},{'id':'tp-k3-m3-4','deskripsi':'Kalimat\x20Langsung\x20dan\x20Tidak\x20Langsung.'},{'id':_0x2433ae(0x224),'deskripsi':_0x2433ae(0x299)},{'id':_0x2433ae(0x1a1),'deskripsi':_0x2433ae(0x182)},{'id':_0x2433ae(0x27b),'deskripsi':_0x2433ae(0x14d)},{'id':_0x2433ae(0x1d3),'deskripsi':_0x2433ae(0x18c)},{'id':_0x2433ae(0x276),'deskripsi':_0x2433ae(0x1b7)},{'id':_0x2433ae(0x193),'deskripsi':'Paragraf\x20dan\x20Teks.'}],'mapel-4':[{'id':_0x2433ae(0x22a),'deskripsi':'Membilang\x20dan\x20menuliskan\x20lambang\x20bilangan\x201-500.'},{'id':_0x2433ae(0x174),'deskripsi':_0x2433ae(0x1cd)},{'id':_0x2433ae(0x25c),'deskripsi':_0x2433ae(0x22f)},{'id':_0x2433ae(0x1d8),'deskripsi':_0x2433ae(0x29b)},{'id':_0x2433ae(0x217),'deskripsi':_0x2433ae(0x2d2)},{'id':_0x2433ae(0x25b),'deskripsi':'Pengurutan\x20dan\x20Pembandingan\x20Data.'},{'id':_0x2433ae(0x24c),'deskripsi':_0x2433ae(0x245)},{'id':'tp-k3-m4-8','deskripsi':_0x2433ae(0x179)},{'id':'tp-k3-m4-9','deskripsi':'Penyajian\x20Data\x20dalam\x20Bentuk\x20Piktogram.'},{'id':'tp-k3-m4-10','deskripsi':_0x2433ae(0x317)}],'mapel-5':[{'id':_0x2433ae(0x1bb),'deskripsi':'Pancaindra\x20dan\x20Siklus\x20Makhluk\x20Hidup.'},{'id':_0x2433ae(0x2c6),'deskripsi':_0x2433ae(0x2d0)},{'id':_0x2433ae(0x272),'deskripsi':_0x2433ae(0x308)},{'id':_0x2433ae(0x2be),'deskripsi':_0x2433ae(0x2d9)},{'id':_0x2433ae(0x223),'deskripsi':_0x2433ae(0x2e1)},{'id':'tp-k3-m5-6','deskripsi':_0x2433ae(0x287)},{'id':_0x2433ae(0x214),'deskripsi':_0x2433ae(0x1bd)}],'mapel-8':[{'id':_0x2433ae(0x22a),'deskripsi':_0x2433ae(0x2e4)},{'id':_0x2433ae(0x174),'deskripsi':_0x2433ae(0x2cb)},{'id':_0x2433ae(0x25c),'deskripsi':_0x2433ae(0x24d)}]},'kelas-4':{'mapel-2':[{'id':_0x2433ae(0x1f7),'deskripsi':_0x2433ae(0x270)},{'id':_0x2433ae(0x1f9),'deskripsi':'Aturan\x20dan\x20Norma\x20dalam\x20Keluarga.'},{'id':_0x2433ae(0x326),'deskripsi':_0x2433ae(0x1df)},{'id':'tp-k4-m2-4','deskripsi':_0x2433ae(0x309)},{'id':_0x2433ae(0x1d6),'deskripsi':_0x2433ae(0x2ca)},{'id':_0x2433ae(0x19c),'deskripsi':_0x2433ae(0x1a7)},{'id':_0x2433ae(0x2bf),'deskripsi':_0x2433ae(0x23f)},{'id':_0x2433ae(0x1ee),'deskripsi':'Kepedulian\x20dan\x20Tanggung\x20Jawab\x20terhadap\x20Lingkungan.'}],'mapel-3':[{'id':_0x2433ae(0x26d),'deskripsi':_0x2433ae(0x175)},{'id':_0x2433ae(0x176),'deskripsi':_0x2433ae(0x29c)},{'id':'tp-k4-m3-3','deskripsi':'Menulis\x20surat\x20pribadi\x20sederhana.'}],'mapel-4':[{'id':_0x2433ae(0x202),'deskripsi':_0x2433ae(0x1f4)},{'id':_0x2433ae(0x2f1),'deskripsi':_0x2433ae(0x1cc)},{'id':'tp-k4-m4-3','deskripsi':_0x2433ae(0x2b7)}],'mapel-5':[{'id':_0x2433ae(0x2f0),'deskripsi':'Pancaindra\x20dan\x20Siklus\x20Makhluk\x20Hidup.'},{'id':_0x2433ae(0x26f),'deskripsi':'Energi\x20dan\x20Perubahan\x20Wujud\x20Zat.'},{'id':_0x2433ae(0x289),'deskripsi':_0x2433ae(0x308)},{'id':_0x2433ae(0x1c3),'deskripsi':_0x2433ae(0x2d9)},{'id':_0x2433ae(0x1cf),'deskripsi':_0x2433ae(0x2e1)},{'id':_0x2433ae(0x32f),'deskripsi':'Cuaca,\x20Musim,\x20dan\x20Perubahan\x20Iklim.'},{'id':_0x2433ae(0x155),'deskripsi':_0x2433ae(0x1bd)}],'mapel-8':[{'id':_0x2433ae(0x202),'deskripsi':_0x2433ae(0x2e4)},{'id':_0x2433ae(0x2f1),'deskripsi':'Listening\x20(Daily\x20Activities,\x20Time\x20and\x20Schedules,\x20Directions\x20and\x20Locations,\x20Reading\x20Simple\x20Texts,\x20Writing\x20about\x20Time\x20and\x20Daily\x20Activities).'},{'id':_0x2433ae(0x311),'deskripsi':_0x2433ae(0x24d)}]},'kelas-5':{'mapel-2':[{'id':'tp-k5-m2-1','deskripsi':'Sejarah\x20Pancasila.'},{'id':'tp-k5-m2-2','deskripsi':'Tokoh\x20Perumus\x20Pancasila.'},{'id':'tp-k5-m2-3','deskripsi':_0x2433ae(0x1aa)},{'id':_0x2433ae(0x16f),'deskripsi':_0x2433ae(0x219)},{'id':_0x2433ae(0x2dc),'deskripsi':_0x2433ae(0x17c)},{'id':_0x2433ae(0x24a),'deskripsi':_0x2433ae(0x199)},{'id':_0x2433ae(0x265),'deskripsi':_0x2433ae(0x2b4)},{'id':_0x2433ae(0x274),'deskripsi':_0x2433ae(0x1ff)}],'mapel-3':[{'id':_0x2433ae(0x2de),'deskripsi':_0x2433ae(0x294)},{'id':_0x2433ae(0x15c),'deskripsi':'Penggunaan\x20Huruf\x20Kapital.'},{'id':_0x2433ae(0x32d),'deskripsi':_0x2433ae(0x1c6)},{'id':'tp-k5-m3-4','deskripsi':_0x2433ae(0x2eb)},{'id':'tp-k5-m3-5','deskripsi':_0x2433ae(0x241)},{'id':_0x2433ae(0x27f),'deskripsi':'Perbedaan\x20Opini\x20dan\x20Fakta.'},{'id':'tp-k5-m3-7','deskripsi':_0x2433ae(0x334)},{'id':_0x2433ae(0x1ab),'deskripsi':_0x2433ae(0x316)}],'mapel-4':[{'id':_0x2433ae(0x167),'deskripsi':'Bilangan\x20Cacah\x20Hingga\x20100.000.'},{'id':_0x2433ae(0x192),'deskripsi':_0x2433ae(0x267)},{'id':'tp-k5-m4-3','deskripsi':_0x2433ae(0x1d0)},{'id':_0x2433ae(0x19e),'deskripsi':'Bilangan\x20Pecahan.'},{'id':_0x2433ae(0x2ae),'deskripsi':_0x2433ae(0x232)},{'id':_0x2433ae(0x26c),'deskripsi':'Operasi\x20Aritmatika:\x20Perkalian\x20dan\x20Pembagian.'},{'id':_0x2433ae(0x2e0),'deskripsi':_0x2433ae(0x242)},{'id':_0x2433ae(0x2bc),'deskripsi':'Pengurutan\x20dan\x20Pembandingan\x20Data.'},{'id':_0x2433ae(0x2c8),'deskripsi':_0x2433ae(0x1fa)},{'id':'tp-k5-m4-10','deskripsi':_0x2433ae(0x227)}],'mapel-5':[{'id':_0x2433ae(0x144),'deskripsi':_0x2433ae(0x161)},{'id':_0x2433ae(0x21b),'deskripsi':_0x2433ae(0x22b)},{'id':_0x2433ae(0x1b6),'deskripsi':_0x2433ae(0x32a)},{'id':_0x2433ae(0x284),'deskripsi':'Letak\x20dan\x20Kondisi\x20Geografis\x20Indonesia.'},{'id':_0x2433ae(0x158),'deskripsi':_0x2433ae(0x31b)},{'id':_0x2433ae(0x14f),'deskripsi':'Keragaman\x20Budaya\x20Nasional.'},{'id':_0x2433ae(0x1de),'deskripsi':'Produksi,\x20Konsumsi,\x20dan\x20Distribusi.'}],'mapel-8':[{'id':_0x2433ae(0x1c9),'deskripsi':'Vocabulary\x20and\x20Grammar\x20(Food,\x20Drinks,\x20Price,\x20and\x20Shopping,\x20Describing\x20Quantity,\x20Date\x20and\x20Months).'},{'id':'tp-k5-m8-2','deskripsi':_0x2433ae(0x20c)},{'id':_0x2433ae(0x1be),'deskripsi':'Reading\x20(Reading\x20Descriptive\x20Texts,\x20Reading\x20Informational\x20Texts,\x20Reading\x20Stories).'},{'id':_0x2433ae(0x2fa),'deskripsi':_0x2433ae(0x25f)},{'id':'tp-k5-m8-5','deskripsi':_0x2433ae(0x260)}],'mapel-9':[{'id':'tp-k5-m9-1','deskripsi':_0x2433ae(0x147)},{'id':_0x2433ae(0x183),'deskripsi':'Memahami\x20Gambang\x20Kromong.'},{'id':_0x2433ae(0x19d),'deskripsi':_0x2433ae(0x21a)},{'id':'tp-k5-m9-4','deskripsi':_0x2433ae(0x1d4)},{'id':'tp-k5-m9-5','deskripsi':_0x2433ae(0x29d)},{'id':_0x2433ae(0x166),'deskripsi':_0x2433ae(0x23e)},{'id':'tp-k5-m9-7','deskripsi':_0x2433ae(0x151)},{'id':_0x2433ae(0x295),'deskripsi':_0x2433ae(0x248)}],'mapel-10':[{'id':_0x2433ae(0x286),'deskripsi':'Menerapkan\x20pemecahan\x20masalah\x20dalam\x20kehidupan\x20sehari-hari.'},{'id':'tp-k5-m10-2','deskripsi':_0x2433ae(0x296)},{'id':_0x2433ae(0x211),'deskripsi':_0x2433ae(0x190)},{'id':_0x2433ae(0x28c),'deskripsi':'Memahami\x20Konsep\x20Dasar\x20Teknologi\x20Digital.'},{'id':_0x2433ae(0x206),'deskripsi':'Memahami\x20Perangkat\x20Keras\x20dan\x20Perangkat\x20Lunak\x20Komputer.'},{'id':_0x2433ae(0x327),'deskripsi':_0x2433ae(0x269)},{'id':_0x2433ae(0x196),'deskripsi':_0x2433ae(0x2cc)},{'id':'tp-k5-m10-8','deskripsi':_0x2433ae(0x1c5)},{'id':_0x2433ae(0x263),'deskripsi':_0x2433ae(0x212)},{'id':_0x2433ae(0x313),'deskripsi':_0x2433ae(0x191)}]},'kelas-6':{'mapel-2':[{'id':_0x2433ae(0x19b),'deskripsi':'Sejarah\x20Pancasila.'},{'id':_0x2433ae(0x258),'deskripsi':_0x2433ae(0x302)},{'id':_0x2433ae(0x18e),'deskripsi':_0x2433ae(0x1aa)},{'id':_0x2433ae(0x283),'deskripsi':_0x2433ae(0x219)},{'id':_0x2433ae(0x2c0),'deskripsi':_0x2433ae(0x17c)},{'id':_0x2433ae(0x2a8),'deskripsi':_0x2433ae(0x199)},{'id':_0x2433ae(0x332),'deskripsi':_0x2433ae(0x2b4)},{'id':_0x2433ae(0x1bc),'deskripsi':'Gotong\x20Royong.'}],'mapel-3':[{'id':_0x2433ae(0x30a),'deskripsi':_0x2433ae(0x294)},{'id':_0x2433ae(0x234),'deskripsi':_0x2433ae(0x2ac)},{'id':'tp-k6-m3-3','deskripsi':_0x2433ae(0x1c6)},{'id':_0x2433ae(0x1ad),'deskripsi':_0x2433ae(0x2eb)},{'id':_0x2433ae(0x2c1),'deskripsi':_0x2433ae(0x241)},{'id':_0x2433ae(0x331),'deskripsi':_0x2433ae(0x225)},{'id':_0x2433ae(0x1b4),'deskripsi':_0x2433ae(0x334)},{'id':_0x2433ae(0x2f7),'deskripsi':_0x2433ae(0x316)}],'mapel-4':[{'id':_0x2433ae(0x2d1),'deskripsi':'Bilangan\x20Cacah\x20Hingga\x20100.000.'},{'id':_0x2433ae(0x297),'deskripsi':_0x2433ae(0x267)},{'id':_0x2433ae(0x2ab),'deskripsi':_0x2433ae(0x1d0)},{'id':'tp-k6-m4-4','deskripsi':_0x2433ae(0x278)},{'id':_0x2433ae(0x298),'deskripsi':_0x2433ae(0x232)},{'id':_0x2433ae(0x1b2),'deskripsi':_0x2433ae(0x336)},{'id':'tp-k6-m4-7','deskripsi':_0x2433ae(0x242)},{'id':_0x2433ae(0x15a),'deskripsi':'Pengurutan\x20dan\x20Pembandingan\x20Data.'},{'id':_0x2433ae(0x205),'deskripsi':_0x2433ae(0x1fa)},{'id':_0x2433ae(0x1f1),'deskripsi':'Peluang.'}],'mapel-5':[{'id':_0x2433ae(0x28f),'deskripsi':_0x2433ae(0x161)},{'id':_0x2433ae(0x1ac),'deskripsi':_0x2433ae(0x22b)},{'id':_0x2433ae(0x200),'deskripsi':_0x2433ae(0x32a)},{'id':_0x2433ae(0x2ba),'deskripsi':_0x2433ae(0x1a9)},{'id':_0x2433ae(0x29a),'deskripsi':_0x2433ae(0x31b)},{'id':'tp-k6-m5-6','deskripsi':_0x2433ae(0x1d5)},{'id':_0x2433ae(0x291),'deskripsi':'Produksi,\x20Konsumsi,\x20dan\x20Distribusi.'}],'mapel-8':[{'id':_0x2433ae(0x292),'deskripsi':'Vocabulary\x20and\x20Grammar\x20(Food,\x20Drinks,\x20Price,\x20and\x20Shopping,\x20Describing\x20Quantity,\x20Date\x20and\x20Months).'},{'id':'tp-k6-m8-2','deskripsi':_0x2433ae(0x20c)},{'id':_0x2433ae(0x17a),'deskripsi':_0x2433ae(0x18d)},{'id':_0x2433ae(0x303),'deskripsi':_0x2433ae(0x25f)},{'id':_0x2433ae(0x254),'deskripsi':_0x2433ae(0x260)}]}},DEFAULT_PREDIKAT=[{'dari':0x5a,'sampai':0x64,'predikat':_0x2433ae(0x2ee)},{'dari':0x47,'sampai':0x59,'predikat':'Baik'},{'dari':0x3d,'sampai':0x46,'predikat':_0x2433ae(0x1a0)},{'dari':0x0,'sampai':0x3c,'predikat':_0x2433ae(0x1fd)}],getPredikatForNilai=(_0x4debd8,_0x8b2b23,_0x542faa)=>{const _0x3926cd=_0x2433ae;if(typeof _0x8b2b23!==_0x3926cd(0x163)||isNaN(_0x8b2b23))return'';const _0x2ce0c5=_0x542faa['predikat']&&_0x542faa['predikat'][_0x4debd8]?_0x542faa[_0x3926cd(0x164)][_0x4debd8]:DEFAULT_PREDIKAT;for(const _0x1eeab6 of _0x2ce0c5){if(_0x8b2b23>=_0x1eeab6['dari']&&_0x8b2b23<=_0x1eeab6['sampai'])return _0x1eeab6[_0x3926cd(0x164)];}return'';},getDefaultData=()=>({'infoDasar':{'namaSekolah':_0x2433ae(0x25e),'logoSekolah':'','npsn':'123456','jenjang':_0x2433ae(0x244),'alamat':_0x2433ae(0x1ed),'desaKelurahan':_0x2433ae(0x2ff),'kecamatan':'Cipayung','kabupatenKota':_0x2433ae(0x23a),'provinsi':'DKI\x20Jakarta','website':_0x2433ae(0x1b0),'email':'bangbin@edu.jakarta.go.id','telpon':'','kepalaSekolah':_0x2433ae(0x169),'nipKepsek':_0x2433ae(0x21f),'namaGuru':_0x2433ae(0x17f),'nipGuru':_0x2433ae(0x216),'whatsappGuru':'','kelas':_0x2433ae(0x31e),'fase':'C','semester':'1','tahunAjaran':'2025/2026','tanggalRaporDepan':'','tanggalRaporNilai':'','kelasAktif':_0x2433ae(0x1e5)},'dataSiswa':[{'id':_0x2433ae(0x150),'nama':_0x2433ae(0x215),'nis':_0x2433ae(0x171),'nisn':_0x2433ae(0x333),'kelamin':_0x2433ae(0x30f),'agama':_0x2433ae(0x252),'ttl':_0x2433ae(0x159)},{'id':_0x2433ae(0x1b8),'nama':_0x2433ae(0x2b1),'nis':_0x2433ae(0x247),'nisn':_0x2433ae(0x318),'kelamin':_0x2433ae(0x30f),'agama':_0x2433ae(0x252),'ttl':_0x2433ae(0x2d4)},{'id':'siswa-3','nama':_0x2433ae(0x14a),'nis':_0x2433ae(0x222),'nisn':'0051234569','kelamin':_0x2433ae(0x30f),'agama':_0x2433ae(0x162),'ttl':_0x2433ae(0x170)},{'id':_0x2433ae(0x279),'nama':_0x2433ae(0x324),'nis':_0x2433ae(0x2ed),'nisn':_0x2433ae(0x30d),'kelamin':_0x2433ae(0x30f),'agama':_0x2433ae(0x2b9),'ttl':_0x2433ae(0x259)},{'id':_0x2433ae(0x239),'nama':_0x2433ae(0x28a),'nis':_0x2433ae(0x321),'nisn':_0x2433ae(0x264),'kelamin':_0x2433ae(0x30f),'agama':_0x2433ae(0x23c),'ttl':_0x2433ae(0x1a5)},{'id':_0x2433ae(0x1cb),'nama':'Edi\x20Brata','nis':_0x2433ae(0x2c2),'nisn':'0051234572','kelamin':'Laki-laki','agama':'Budha','ttl':_0x2433ae(0x17b)},{'id':_0x2433ae(0x2e9),'nama':_0x2433ae(0x1f3),'nis':_0x2433ae(0x1e8),'nisn':_0x2433ae(0x1ce),'kelamin':_0x2433ae(0x30f),'agama':_0x2433ae(0x1d9),'ttl':_0x2433ae(0x1e4)},{'id':_0x2433ae(0x1f2),'nama':_0x2433ae(0x1e1),'nis':_0x2433ae(0x288),'nisn':_0x2433ae(0x209),'kelamin':'Perempuan','agama':'Budha','ttl':_0x2433ae(0x201)},{'id':_0x2433ae(0x27a),'nama':'Muslim\x20Mackbook','nis':_0x2433ae(0x30b),'nisn':'0051234575','kelamin':'Laki-laki','agama':_0x2433ae(0x1d9),'ttl':_0x2433ae(0x1db)},{'id':'siswa-10','nama':_0x2433ae(0x18f),'nis':_0x2433ae(0x2c5),'nisn':'0051234576','kelamin':_0x2433ae(0x30f),'agama':'Kristen','ttl':'Nabire,\x2006-06-2015'}],'mataPelajaran':[{'id':_0x2433ae(0x1e0),'nama':_0x2433ae(0x330),'singkat':_0x2433ae(0x153),'agama':_0x2433ae(0x252)},{'id':'mapel-agama-2','nama':'Pendidikan\x20Agama\x20Kristen\x20dan\x20Budi\x20Pekerti','singkat':'PK','agama':_0x2433ae(0x162)},{'id':_0x2433ae(0x273),'nama':_0x2433ae(0x20a),'singkat':_0x2433ae(0x14b),'agama':'Katholik'},{'id':_0x2433ae(0x1f6),'nama':'Pendidikan\x20Agama\x20Hindu\x20dan\x20Budi\x20Pekerti','singkat':_0x2433ae(0x243),'agama':_0x2433ae(0x23c)},{'id':_0x2433ae(0x2f6),'nama':'Pendidikan\x20Agama\x20Budha\x20dan\x20Budi\x20Pekerti','singkat':_0x2433ae(0x2dd),'agama':'Budha'},{'id':_0x2433ae(0x32c),'nama':_0x2433ae(0x1c4),'singkat':_0x2433ae(0x1ae),'agama':_0x2433ae(0x1d9)},{'id':'mapel-2','nama':_0x2433ae(0x24f),'singkat':'PP','agama':null},{'id':_0x2433ae(0x28b),'nama':_0x2433ae(0x2cf),'singkat':'BI','agama':null},{'id':_0x2433ae(0x15e),'nama':_0x2433ae(0x29e),'singkat':_0x2433ae(0x25a),'agama':null},{'id':'mapel-5','nama':_0x2433ae(0x1c7),'singkat':_0x2433ae(0x204),'agama':null},{'id':_0x2433ae(0x2aa),'nama':_0x2433ae(0x208),'singkat':'SB','agama':null},{'id':'mapel-7','nama':_0x2433ae(0x2d5),'singkat':_0x2433ae(0x1da),'agama':null},{'id':_0x2433ae(0x237),'nama':_0x2433ae(0x235),'singkat':'BIng','agama':null},{'id':_0x2433ae(0x246),'nama':_0x2433ae(0x1a4),'singkat':'PLBJ','agama':null},{'id':'mapel-10','nama':_0x2433ae(0x21d),'singkat':_0x2433ae(0x186),'agama':null},{'id':_0x2433ae(0x2cd),'nama':_0x2433ae(0x2bd),'singkat':'M3','agama':null}],'ekstrakurikuler':[{'id':'eskul-1','nama':'Pramuka'},{'id':'eskul-2','nama':_0x2433ae(0x26e)},{'id':_0x2433ae(0x301),'nama':'Mancing'},{'id':'eskul-4','nama':_0x2433ae(0x168)},{'id':_0x2433ae(0x2b3),'nama':_0x2433ae(0x2e6)},{'id':_0x2433ae(0x28d),'nama':_0x2433ae(0x1eb)}],'kokurikuler':[{'id':'koku-1','nama':'Senam\x20Sehat'},{'id':_0x2433ae(0x228),'nama':'Peduli\x20Lingkungan'},{'id':_0x2433ae(0x143),'nama':_0x2433ae(0x2a2)}],'dimensiKokurikuler':{'iman':{'nama':_0x2433ae(0x207),'tujuan':[_0x2433ae(0x20d),_0x2433ae(0x1e6),_0x2433ae(0x271),_0x2433ae(0x2d6),_0x2433ae(0x2b0),'Menerapkan\x20nilai-nilai\x20keagamaan',_0x2433ae(0x226)]},'warga':{'nama':_0x2433ae(0x24e),'tujuan':['Menunjukkan\x20rasa\x20bangga\x20terhadap\x20identitas\x20bangsa',_0x2433ae(0x185),'Menaati\x20hukum\x20dan\x20norma',_0x2433ae(0x2bb),_0x2433ae(0x2c9),_0x2433ae(0x2f3),_0x2433ae(0x15f)]},'kritis':{'nama':'Penalaran\x20Kritis','tujuan':[_0x2433ae(0x146),_0x2433ae(0x1a2),_0x2433ae(0x2df),_0x2433ae(0x21e),'Memanfaatkan\x20literasi\x20dan\x20numerasi',_0x2433ae(0x305),'Mengidentifikasi\x20bias\x20dan\x20kesalahan\x20logika']},'kreatif':{'nama':_0x2433ae(0x328),'tujuan':[_0x2433ae(0x188),'Mengembangkan\x20produk\x20inovatif',_0x2433ae(0x293),_0x2433ae(0x165),_0x2433ae(0x1a6),_0x2433ae(0x320),_0x2433ae(0x323)]},'kolaborasi':{'nama':_0x2433ae(0x1ca),'tujuan':[_0x2433ae(0x1b3),'Bekerja\x20sama\x20dalam\x20tim',_0x2433ae(0x160),_0x2433ae(0x1ef),_0x2433ae(0x27d),_0x2433ae(0x2c7),_0x2433ae(0x24b)]},'mandiri':{'nama':_0x2433ae(0x2f8),'tujuan':[_0x2433ae(0x21c),_0x2433ae(0x27c),_0x2433ae(0x19f),_0x2433ae(0x180),_0x2433ae(0x1fb),_0x2433ae(0x2ad),_0x2433ae(0x23b)]},'sehat':{'nama':_0x2433ae(0x1f8),'tujuan':['Menerapkan\x20pola\x20hidup\x20bersih\x20dan\x20sehat',_0x2433ae(0x178),_0x2433ae(0x23d),_0x2433ae(0x233),_0x2433ae(0x30c),'Berkontribusi\x20menjaga\x20kebersihan\x20lingkungan',_0x2433ae(0x261)]},'komunikasi':{'nama':_0x2433ae(0x20e),'tujuan':['Menyimak\x20dengan\x20aktif',_0x2433ae(0x2b8),'Berbicara\x20dengan\x20jelas\x20dan\x20santun',_0x2433ae(0x19a),_0x2433ae(0x249),'Menyesuaikan\x20gaya\x20komunikasi','Menerapkan\x20etika\x20komunikasi']}},'tujuanPembelajaran':{},'tujuanKokurikuler':{},'nilaiKokurikuler':{},'deskripsiKokurikuler':{},'predikat':{},'pembobotan':{},'predikatKokurikuler':{},'pelengkap':{'absensi':{},'catatanWaliKelas':{},'kesehatan':{},'prestasi':[],'kokurikuler':{}}}),loadData=()=>{const _0x300077=_0x2433ae,_0x106a25=localStorage[_0x300077(0x1f5)](STORAGE_KEY);if(!_0x106a25)return getDefaultData();try{const _0x40cf4a=JSON[_0x300077(0x14c)](_0x106a25),_0x5934ff=getDefaultData();return{..._0x5934ff,..._0x40cf4a,'infoDasar':{..._0x5934ff[_0x300077(0x2ec)],..._0x40cf4a[_0x300077(0x2ec)]},'pelengkap':{..._0x5934ff[_0x300077(0x2ef)],..._0x40cf4a[_0x300077(0x2ef)]}};}catch(_0x104092){return console[_0x300077(0x1c2)]('Error\x20parsing\x20data,\x20returning\x20default\x20data.',_0x104092),getDefaultData();}},saveData=_0x2fa27e=>{const _0x295e14=_0x2433ae;try{const _0x2adf48=JSON['stringify'](_0x2fa27e,null,0x2);localStorage[_0x295e14(0x337)](STORAGE_KEY,_0x2adf48);}catch(_0x1ce550){console['error'](_0x295e14(0x27e),_0x1ce550),showModal({'title':_0x295e14(0x2e3),'message':_0x295e14(0x322),'type':_0x295e14(0x1c2)});}},backupData=async()=>{const _0x62dd10=_0x2433ae,_0x2b760d=loadData(),_0x1adf96=JSON['stringify'](_0x2b760d,null,0x2),_0x4e3891=new Blob([_0x1adf96],{'type':_0x62dd10(0x20b)}),_0x2a3421=URL[_0x62dd10(0x1a3)](_0x4e3891),_0x39675b=document[_0x62dd10(0x172)]('a'),_0xf1191d=(_0x2b760d[_0x62dd10(0x2ec)][_0x62dd10(0x285)]||'Tahun')[_0x62dd10(0x2ea)](/[\/\\?%*:|"<>]/g,'-'),_0x4f68fb=new Date()[_0x62dd10(0x2c4)]()['slice'](0x0,0xa);_0x39675b[_0x62dd10(0x2fb)]=_0x2a3421,_0x39675b[_0x62dd10(0x1ea)]=_0x62dd10(0x1e2)+_0xf1191d+'_'+_0x4f68fb+_0x62dd10(0x2fe),_0x39675b[_0x62dd10(0x281)](),URL[_0x62dd10(0x32b)](_0x2a3421),await showModal({'title':_0x62dd10(0x2a9),'message':_0x62dd10(0x31a),'type':_0x62dd10(0x2ce)});},restoreData=async _0x13f004=>{const _0x4a8dc7=_0x2433ae,_0x1e0374=_0x13f004[_0x4a8dc7(0x2af)],_0xf79dc6=_0x1e0374[_0x4a8dc7(0x230)][0x0];if(!_0xf79dc6)return;const _0x320f97=await showModal({'title':_0x4a8dc7(0x173),'message':_0x4a8dc7(0x145),'type':_0x4a8dc7(0x13f),'confirmText':_0x4a8dc7(0x314),'showCancelButton':!![]});if(!_0x320f97){_0x1e0374[_0x4a8dc7(0x262)]='';return;}const _0x150125=new FileReader();_0x150125[_0x4a8dc7(0x177)]=async _0x57a9d4=>{const _0x47e19e=_0x4a8dc7;try{const _0x5ea0ff=JSON[_0x47e19e(0x14c)](_0x57a9d4[_0x47e19e(0x2af)][_0x47e19e(0x257)]);_0x5ea0ff&&_0x5ea0ff[_0x47e19e(0x2ec)]&&Array['isArray'](_0x5ea0ff[_0x47e19e(0x16a)])?(saveData(_0x5ea0ff),await showModal({'title':'Restore\x20Berhasil','message':_0x47e19e(0x2f4),'type':_0x47e19e(0x2ce),'confirmText':'Muat\x20Ulang'}),location['reload']()):await showModal({'title':_0x47e19e(0x1d1),'message':_0x47e19e(0x157),'type':_0x47e19e(0x1c2)});}catch(_0x1a1b5b){await showModal({'title':_0x47e19e(0x1fe),'message':_0x47e19e(0x17d)+_0x1a1b5b['message'],'type':_0x47e19e(0x1c2)});}finally{_0x1e0374[_0x47e19e(0x262)]='';}},_0x150125[_0x4a8dc7(0x280)](_0xf79dc6);},resetAllData=async()=>{const _0x1972fc=_0x2433ae,_0x1e6454=await showModal({'title':'Konfirmasi\x20Reset','message':_0x1972fc(0x152),'type':_0x1972fc(0x1c2),'confirmText':_0x1972fc(0x2a6),'showCancelButton':!![]});_0x1e6454&&(localStorage[_0x1972fc(0x2b6)](STORAGE_KEY),await showModal({'title':'Reset\x20Berhasil','message':_0x1972fc(0x2db),'type':_0x1972fc(0x2ce),'confirmText':_0x1972fc(0x194)}),location[_0x1972fc(0x282)]());},setupGlobalButtons=()=>{const _0x3640b6=_0x2433ae,_0x301255=document[_0x3640b6(0x140)](_0x3640b6(0x18a));_0x301255&&_0x301255[_0x3640b6(0x25d)](_0x3640b6(0x281),backupData);const _0x31ec82=document['getElementById'](_0x3640b6(0x1b5));_0x31ec82&&_0x31ec82[_0x3640b6(0x25d)]('change',restoreData);const _0x3a66cf=document[_0x3640b6(0x140)]('resetButton');_0x3a66cf&&_0x3a66cf['addEventListener'](_0x3640b6(0x281),resetAllData);};function _0x9978(_0x3476ba,_0x2ac32c){const _0x496aea=_0x496a();return _0x9978=function(_0x9978b2,_0x19cf67){_0x9978b2=_0x9978b2-0x13f;let _0xb50256=_0x496aea[_0x9978b2];return _0xb50256;},_0x9978(_0x3476ba,_0x2ac32c);}document['addEventListener'](_0x2433ae(0x306),setupGlobalButtons);function _0x496a(){const _0x7bb4bf=['application/json','Listening\x20(Conversation\x20about\x20Family\x20and\x20School,\x20Conversation\x20about\x20Food,\x20Drinks,\x20and\x20Health).','Menunjukkan\x20keyakinan\x20terhadap\x20Tuhan\x20YME','Komunikasi','tp-k2-m4-9','display','tp-k5-m10-3','Memahami\x20Manfaat\x20Kecerdasan\x20Artifisial\x20dalam\x20Kehidupan\x20Sehari-hari.','Mengenali\x20dan\x20menyebutkan\x20huruf\x20abjad.','tp-k3-m5-7','Dhoy\x20Edu','081310051985','tp-k3-m4-5','tp-k2-m3-9','Musyawarah\x20dan\x20Pengambilan\x20Keputusan.','Monas.','tp-k5-m5-2','Bertanggung\x20jawab\x20atas\x20tugas','Koding\x20dan\x20Kecerdasan\x20Artifisial','Membangun\x20argumen\x20yang\x20logis','196508171990031005','tp-k2-m2-5','tp-k1-m3-8','12347','tp-k3-m5-5','tp-k3-m3-5','Perbedaan\x20Opini\x20dan\x20Fakta.','Berperilaku\x20jujur,\x20adil,\x20dan\x20bertanggung\x20jawab','Peluang.','koku-2','fas','tp-k3-m4-1','Air,\x20Ekosistem,\x20dan\x20Lingkungan.','Kepedulian\x20dan\x20Tanggung\x20Jawab\x20terhadap\x20Lingkungan.','modalActionIcon','Batal','Pengenalan\x20Pola.','files','tp-k1-m2-3','Operasi\x20Aritmatika:\x20Penjumlahan\x20dan\x20Pengurangan.','Menjaga\x20keseimbangan\x20fisik\x20dan\x20mental','tp-k6-m3-2','Bahasa\x20Inggris','Melakukan\x20penjumlahan\x20sederhana\x20(hasil\x20di\x20bawah\x2020).','mapel-8','tp-k3-m2-4','siswa-5','Jakarta\x20Timur','Membangun\x20motivasi\x20intrinsik','Hindu','Mengenali\x20tanda-tanda\x20gangguan\x20kesehatan','Permainan\x20Betawi\x20(Bentengan,\x20Tak\x20Kadal\x20Lobang).','Karakteristik\x20Lingkungan\x20Tempat\x20Tinggal\x20dan\x20Sekolah.','add','Teknik\x20Membaca\x20Cepat\x20(Skimming\x20dan\x20Scanning).','Keliling\x20dan\x20Luas\x20Bangun\x20Datar.','PAH','Sekolah\x20Dasar','Penyajian\x20Data\x20dalam\x20Bentuk\x20Turus.','mapel-9','12346','Transportasi\x20Umum.','Menggunakan\x20media\x20digital\x20bertanggung\x20jawab','tp-k5-m2-6','Berpartisipasi\x20dalam\x20kegiatan\x20sosial','tp-k3-m4-7','Speaking\x20(Talking\x20about\x20Time\x20and\x20Daily\x20Activities,\x20Talking\x20About\x20Objects,\x20Talking\x20About\x20Public\x20Places\x20and\x20Transportation).','Kewargaan','Pendidikan\x20Pancasila','Aturan\x20dan\x20Norma\x20dalam\x20Keluarga.','tp-k1-m4-5','Islam','classList','tp-k6-m8-5','tp-k1-m4-2','actionCloseBtn','result','tp-k6-m2-2','Medan,\x2004-04-2015','MTK','tp-k3-m4-6','tp-k3-m4-3','addEventListener','SDN\x20Lubang\x20Buaya\x2001','Writing\x20(Writing\x20Simple\x20Sentences,\x20Writing\x20Short\x20Descriptive\x20Texts,\x20Making\x20Posters).','Speaking\x20(Introducing\x20Myself\x20and\x20Others,\x20Asking\x20and\x20Giving\x20Information\x20,\x20Asking\x20for\x20Permission).','Mengembangkan\x20kebiasaan\x20makan\x20bergizi','value','tp-k5-m10-9','0051234571','tp-k5-m2-7','Pengukuran\x20Panjang.','Operasi\x20Hitung\x20Bilangan\x20Cacah\x20Hingga\x20100.000.','HKalimat\x20Aktif\x20dan\x20Pasif.','Memahami\x20Konsep\x20Dasar\x20Kecerdasan\x20Artifisial.','tp-k2-m4-2','tp-k3-m2-3','tp-k5-m4-6','tp-k4-m3-1','Seni\x20Tari','tp-k4-m5-2','Pengenalan\x20Makna\x20Bendera\x20dan\x20Lagu\x20Kebangsaan.','Menjaga\x20hubungan\x20harmonis','tp-k3-m5-3','mapel-agama-3','tp-k5-m2-8','primary','tp-k3-m3-9','Pengenalan\x20Suku\x20Kata.','Bilangan\x20Pecahan.','siswa-4','siswa-9','tp-k3-m3-7','Mengambil\x20inisiatif','Berbagi\x20sumber\x20daya\x20dan\x20pengetahuan','Gagal\x20menyimpan\x20data:','tp-k5-m3-6','readAsText','click','reload','tp-k6-m2-4','tp-k5-m5-4','tahunAjaran','tp-k5-m10-1','Cuaca,\x20Musim,\x20dan\x20Perubahan\x20Iklim.','12353','tp-k4-m5-3','I\x20Wayan\x20Yogi','mapel-3','tp-k5-m10-4','eskul-6','actionConfirmModal','tp-k6-m5-1','inline-block','tp-k6-m5-7','tp-k6-m8-1','Menerapkan\x20berpikir\x20divergen','Awalan,\x20Akhiran,\x20dan\x20Imbuhan.','tp-k5-m9-8','Memahami\x20konsep\x20berpikir\x20Komputasional.','tp-k6-m4-2','tp-k6-m4-5','Tata\x20Bahasa\x20dan\x20Struktur\x20Kalimat.','tp-k6-m5-5','Kelipatan\x20dan\x20Faktor.','Menggunakan\x20kalimat\x20majemuk\x20setara.','Tugu\x20Jakarta.','Matematika','tp-k1-m4-1','tp-k1-m2-7','tp-k1-m4-9','Rekayasa\x20Teknologi','tp-k2-m3-5','Struktur\x20HTML\x20modal\x20(#actionConfirmModal)\x20tidak\x20ditemukan!','Aktivitas\x20Membaca\x20Nyaring.','Ya,\x20Hapus\x20Semua','tp-k2-m4-4','tp-k6-m2-6','Backup\x20Berhasil','mapel-6','tp-k6-m4-3','Penggunaan\x20Huruf\x20Kapital.','Meningkatkan\x20problem-solving\x20mandiri','tp-k5-m4-5','target','Mengembangkan\x20sikap\x20syukur\x20dan\x20sabar','Rizal\x20Mahardika','tp-k1-m4-4','eskul-5','Kota/Kabupaten\x20dan\x20Provinsi.','Menuliskan\x20namanya\x20sendiri.','removeItem','Mengukur\x20sudut\x20menggunakan\x20busur\x20derajat.','Membaca\x20secara\x20kritis','Katholik','tp-k6-m5-4','Berpartisipasi\x20menjaga\x20persatuan','tp-k5-m4-8','Mulok\x203','tp-k3-m5-4','tp-k4-m2-7','tp-k6-m2-5','tp-k6-m3-5','12351','tp-k3-m3-1','toISOString','12355','tp-k3-m5-2','Menyelesaikan\x20konflik\x20secara\x20konstruktif','tp-k5-m4-9','Menerapkan\x20prinsip\x20hidup\x20berkelanjutan','Pengenalan\x20Identitas\x20Diri.','Listening\x20(Daily\x20Activities,\x20Time\x20and\x20Schedules,\x20Directions\x20and\x20Locations,\x20Reading\x20Simple\x20Texts,\x20Writing\x20about\x20Time\x20and\x20Daily\x20Activities).','Memahami\x20Perbedaan\x20Komputer\x20dan\x20Manusia\x20dalam\x20Penginderaan.','mapel-11','success','Bahasa\x20Indonesia','Energi\x20dan\x20Perubahan\x20Wujud\x20Zat.','tp-k6-m4-1','Komposisi\x20dan\x20Dekomposisi\x20Bangun\x20Datar.','3352OVJmji','Bandung,\x2002-02-2015','Pendidikan\x20Jasmani\x20Olahraga\x20dan\x20Kesehatan','Menghargai\x20dan\x20merawat\x20lingkungan','tp-k1-m3-4','tp-k2-m3-4','Masyarakat,\x20Budaya,\x20dan\x20Kearifan\x20Lokal\x20Indonesia.','tp-k2-m2-4','Semua\x20data\x20telah\x20dihapus.\x20Aplikasi\x20akan\x20dimulai\x20ulang.','tp-k5-m2-5','PAB','tp-k5-m3-1','Menganalisis\x20informasi\x20secara\x20kritis','tp-k5-m4-7','Uang.','removeEventListener','Error\x20Penyimpanan','Vocabulary\x20and\x20Grammar\x20(Counting\x20with\x20Numbers,\x20Using\x20Prepositions\x20of\x20Place,\x20Using\x20Can\x20for\x20Abilities,\x20Using\x20Adverbs\x20of\x20Frequency).','tp-k1-m3-9','Touring','modalActionMessage','Huruf\x20Kapital\x20dan\x20Huruf\x20Kecil.','siswa-7','replace','Kalimat\x20Perintah,\x20Kalimat\x20Majemuk,\x20Kalimat\x20langsung\x20tidak\x20langsung,\x20Kalimat\x20saran\x20dan\x20tanggapan.','infoDasar','12348','Sangat\x20Baik','pelengkap','tp-k4-m5-1','tp-k4-m4-2','fa-exclamation-triangle','Berkontribusi\x20menjaga\x20perdamaian','Data\x20berhasil\x20di-restore!\x20Halaman\x20akan\x20dimuat\x20ulang.','tp-k2-m3-3','mapel-agama-5','tp-k6-m3-8','Kemandirian','Membilang\x20dan\x20menuliskan\x20lambang\x20bilangan\x201-20.','tp-k5-m8-4','href','tp-k2-m4-1','Membaca\x20suku\x20kata\x20dan\x20kata\x20sederhana.','.json','Lubang\x20Buaya','tp-k2-m2-7','eskul-3','Tokoh\x20Perumus\x20Pancasila.','tp-k6-m8-4','tp-k3-m2-8','Mengevaluasi\x20berbagai\x20solusi','DOMContentLoaded','tp-k1-m3-2','Gaya\x20dan\x20Gerak.','Hak\x20dan\x20Kewajiban.','tp-k6-m3-1','12354','Menghindari\x20perilaku\x20berisiko','0051234570','tp-k3-m2-7','Laki-laki','tp-k2-m3-6','tp-k4-m4-3','remove','tp-k5-m10-10','Ya,\x20Restore','tp-k2-m4-8','Penulisan\x20Laporan\x20Hasil\x20Pengamatan.','Mengenal\x20bentuk-bentuk\x20geometri\x20dasar\x20(lingkaran,\x20segitiga,\x20persegi).','0051234568','dataRaporSD','Data\x20Anda\x20telah\x20berhasil\x20diunduh.','Pengaruh\x20Letak\x20Geografis\x20Indonesia\x20pada\x20Masyarakat.','Pengukuran\x20Berat.','Aktivitas\x20Mendengarkan\x20dan\x20Menanggapi\x20Dongeng.','V\x20A','tp-k1-m4-10','Beradaptasi\x20dengan\x20perubahan','12349','Gagal\x20menyimpan\x20data.','Menerima\x20umpan\x20balik','Ronal\x20Stefanus\x20Siregar','tp-k1-m2-2','tp-k4-m2-3','tp-k5-m10-6','Kreativitas','tp-k3-m3-3','Penghematan\x20Energi\x20dan\x20Perubahan\x20Iklim.','revokeObjectURL','mapel-agama-6','tp-k5-m3-3','actionConfirmBtn','tp-k4-m5-6','Pendidikan\x20Agama\x20Islam\x20dan\x20Budi\x20Pekerti','tp-k6-m3-6','tp-k6-m2-7','0051234567','Penulisan\x20teks\x20(eksplanasi,\x20Eksposisi,\x20Deskripsi).','tp-k2-m3-2','Operasi\x20Aritmatika:\x20Perkalian\x20dan\x20Pembagian.','setItem','confirm','getElementById','60OvutnR','tp-k2-m3-10','koku-3','tp-k5-m5-1','Yakin\x20ingin\x20me-restore\x20data?\x20<b>Semua\x20data\x20yang\x20ada\x20akan\x20ditimpa.</b>','Mengembangkan\x20rasa\x20ingin\x20tahu','Menyanyikan\x20lagu\x20Sirih\x20Kuning.','Penyajian\x20Data\x20dalam\x20Bentuk\x20Piktogram.','tp-k1-m2-4','Bintang\x20Adhi\x20Permana','PAK','parse','Tanda\x20Baca\x20dan\x20Ejaan.','Penulisan\x20Nama\x20dan\x20Kata\x20Sederhana.','tp-k5-m5-6','siswa-1','Maen\x20Pukul.','Anda\x20akan\x20menghapus\x20<b>SEMUA</b>\x20data.\x20Pastikan\x20Anda\x20sudah\x20backup.<br><br>Yakin?','PAI','Penjelasan\x20Hubungan\x20Sebab-\x20dan\x20Akibat.','tp-k4-m5-7','tp-k1-m3-6','Format\x20file\x20backup\x20tidak\x20valid!','tp-k5-m5-5','Jakarta,\x2001-01-2015','tp-k6-m4-8','tp-k2-m3-1','tp-k5-m3-2','Kalimat\x20Transitif\x20dan\x20Intransitif.','mapel-4','Mengembangkan\x20kesadaran\x20hak\x20dan\x20kewajiban','Berkomunikasi\x20efektif\x20dalam\x20kelompok','Sistem\x20Organ\x20Tubuh\x20dan\x20Kesehatan.','Kristen','number','predikat','Memadukan\x20berbagai\x20disiplin\x20ilmu','tp-k5-m9-6','tp-k5-m4-1','Gaming','Rizki\x20Arlini,\x20M.Pd','dataSiswa','className','tp-k1-m4-8','tp-k3-m2-2','tp-k1-m3-7','tp-k5-m2-4','Surabaya,\x2003-03-2015','12345','createElement','Konfirmasi\x20Restore','tp-k3-m4-2','Menemukan\x20ide\x20pokok\x20dalam\x20sebuah\x20paragraf.','tp-k4-m3-2','onload','Memahami\x20pentingnya\x20kebugaran\x20jasmani','Dasar\x20Pengolahan\x20Data.','tp-k6-m8-3','Semarang,\x2006-06-2015','Bahasa\x20sebagai\x20Perekat\x20Bangsa.','Terjadi\x20kesalahan:\x20','innerHTML','Bintang\x20A.\x20Permana','Mengelola\x20waktu\x20dan\x20sumber\x20daya','textContent','Unsur\x20Kalimat.','tp-k5-m9-2','tp-k2-m2-6','Menghargai\x20keberagaman','KKA','fa-question-circle','Menghasilkan\x20gagasan\x20orisinal','3299690TsVQxS','backupButton','tp-k2-m2-2','Morfologi\x20dan\x20Pembentukan\x20Kata.','Reading\x20(Reading\x20Descriptive\x20Texts,\x20Reading\x20Informational\x20Texts,\x20Reading\x20Stories).','tp-k6-m2-3','Ika\x20Nirmala','Menuliskan\x20urutan\x20Instruksi\x20Secara\x20Logis.','Menerapkan\x20Konsep\x20Klasifikasi\x20dalam\x20Kehidupan\x20Sehari-hari.','tp-k5-m4-2','tp-k3-m3-10','Mulai\x20Ulang','tp-k1-m3-1','tp-k5-m10-7','11943mYrVvp','style','Keragaman\x20Budaya\x20Daerah.','Menulis\x20dengan\x20struktur\x20yang\x20baik','tp-k6-m2-1','tp-k4-m2-6','tp-k5-m9-3','tp-k5-m4-4','Beradaptasi\x20dengan\x20tantangan','Cukup','tp-k3-m3-6','Menerapkan\x20berpikir\x20logis\x20dan\x20analitis','createObjectURL','Pendidikan\x20Lingkungan\x20dan\x20Budaya\x20Jakarta','Denpasar,\x2005-05-2015','Mengekspresikan\x20ide','Perbedaan\x20sebagai\x20Identitas\x20Persatuan.','2662294jUUOOP','Letak\x20dan\x20Kondisi\x20Geografis\x20Indonesia.','Norma,\x20Hak,\x20dan\x20Kewajiban.','tp-k5-m3-8','tp-k6-m5-2','tp-k6-m3-4','PKong','208689fsURyC','www.bangbin.id','Pengukuran\x20Waktu.','tp-k6-m4-6','Menunjukkan\x20sikap\x20peduli\x20dan\x20empati','tp-k6-m3-7','restoreFile','tp-k5-m5-3','Gaya\x20Bahasa\x20dan\x20Ekspresi.','siswa-2','226662FMEwrg','tp-k2-m2-1','tp-k3-m5-1','tp-k6-m2-8','Geografi\x20dan\x20Bentang\x20Alam.','tp-k5-m8-3','tp-k1-m3-3','resolve','tp-k2-m3-8','error','tp-k4-m5-4','Pendidikan\x20Agama\x20Konghucu\x20dan\x20Budi\x20Pekerti','Memahami\x20Mesin\x20Cerdas\x20vs\x20Mesin\x20Non\x20Cerdas.','Ejaan\x20dan\x20Bentuk\x20Kata\x20(katahubung,\x20kata\x20sifat,\x20kata\x20tanya).','Ilmu\x20Pengetahuan\x20Alam\x20dan\x20Sosial','3091735COcBes','tp-k5-m8-1','Kolaborasi','siswa-6','Memahami\x20konsep\x20pecahan\x20senilai.','Melakukan\x20penjumlahan\x20sederhana\x20(hasil\x20di\x20bawah\x201000).','0051234573','tp-k4-m5-5','Bilangan\x20Prima,\x20KPK,\x20dan\x20FPB.','Error','84343rtGXiH','tp-k3-m3-8','Bir\x20Pletok.','Keragaman\x20Budaya\x20Nasional.','tp-k4-m2-5','danger','tp-k3-m4-4','Konghucu','PJOK','Fakfak,\x2007-07-2015','168OlzGSu','fa-check-circle','tp-k5-m5-7','Manfaat\x20Hidup\x20Tertib\x20dan\x20Taat\x20Aturan.','mapel-agama-1','Didik\x20Rahmadi','backup_rapor_','tp-k2-m2-8','Bogor,\x2006-06-2015','kelas-5','Menghayati\x20nilai-nilai\x20akhlak\x20mulia','Aktivitas\x20Berbicara\x20di\x20Depan\x20Kelas.','12352','Kalimat\x20dengan\x20Urutan\x20SPOK.','download','Turu','tp-k1-m4-6','Jl.\x20Yusufiyah\x20No.\x2050,\x20Lubang\x20Buaya','tp-k4-m2-8','Membangun\x20hubungan\x20positif','show','tp-k6-m4-10','siswa-8','Yoga\x20Adi\x20Pratama','Menggunakan\x20operasi\x20perkalian\x20dan\x20pembagian.','getItem','mapel-agama-4','tp-k4-m2-1','Kesehatan','tp-k4-m2-2','Penyajian\x20Data\x20dalam\x20Bentuk\x20Tabel\x20dan\x20Piktogram.','Mengembangkan\x20disiplin\x20diri','tp-k1-m4-7','Perlu\x20Peningkatan','Error\x20Membaca\x20File','Gotong\x20Royong.','tp-k6-m5-3','Pandeglang,\x2006-06-2015','tp-k4-m4-1','tp-k1-m2-5','IPAS','tp-k6-m4-9','tp-k5-m10-5','Keimanan\x20dan\x20Ketakwaan\x20terhadap\x20Tuhan\x20YME','Seni\x20dan\x20Budaya','0051234574','Pendidikan\x20Agama\x20Katholik\x20dan\x20Budi\x20Pekerti'];_0x496a=function(){return _0x7bb4bf;};return _0x496a();}
+// Inisialisasi koneksi IndexedDB
+const initDB = () => {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        
+        request.onerror = (event) => {
+            console.error('Database error:', event.target.error);
+            reject('Database error');
+        };
+        
+        request.onsuccess = (event) => {
+            resolve(event.target.result);
+        };
+        
+        request.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME);
+            }
+        };
+    });
+};
+
+const showModal = (options) => {
+    const { 
+        title, 
+        message, 
+        type = 'confirm',
+        confirmText = 'OK',
+        cancelText = 'Batal',
+        showCancelButton = false 
+    } = options;
+
+    const modal = document.getElementById('actionConfirmModal');
+    if (!modal) {
+        console.error('Struktur HTML modal (#actionConfirmModal) tidak ditemukan!');
+        return Promise.resolve(false);
+    }
+
+    const modalTitle = document.getElementById('modalActionTitle');
+    const modalMessage = document.getElementById('modalActionMessage');
+    const modalIcon = document.getElementById('modalActionIcon');
+    const confirmButton = document.getElementById('actionConfirmBtn');
+    const cancelButton = document.getElementById('actionCancelBtn');
+    const closeButton = document.getElementById('actionCloseBtn');
+
+    modalTitle.textContent = title;
+    modalMessage.innerHTML = message;
+    confirmButton.textContent = confirmText;
+    cancelButton.textContent = cancelText;
+
+    modalIcon.className = 'fas'; 
+    confirmButton.className = 'action-button'; 
+    switch (type) {
+        case 'success':
+            modalIcon.classList.add('fa-check-circle');
+            confirmButton.classList.add('primary');
+            break;
+        case 'error':
+            modalIcon.classList.add('fa-exclamation-triangle');
+            confirmButton.classList.add('danger');
+            break;
+        case 'confirm':
+        default:
+            modalIcon.classList.add('fa-question-circle');
+            confirmButton.classList.add('primary');
+            break;
+    }
+    
+    cancelButton.style.display = showCancelButton ? 'inline-block' : 'none';
+    modal.classList.add('show');
+
+    return new Promise(resolve => {
+        const removeListeners = () => {
+            confirmButton.removeEventListener('click', onConfirm);
+            cancelButton.removeEventListener('click', onCancel);
+            closeButton.removeEventListener('click', onCancel);
+            modal.removeEventListener('click', onBackdropClick);
+        };
+
+        const onConfirm = () => {
+            modal.classList.remove('show');
+            removeListeners();
+            resolve(true);
+        };
+
+        const onCancel = () => {
+            modal.classList.remove('show');
+            removeListeners();
+            resolve(false);
+        };
+        
+        const onBackdropClick = (e) => {
+            if (e.target === modal) {
+                onCancel();
+            }
+        };
+
+        confirmButton.addEventListener('click', onConfirm);
+        cancelButton.addEventListener('click', onCancel);
+        closeButton.addEventListener('click', onCancel);
+        modal.addEventListener('click', onBackdropClick);
+    });
+};
+
+const TP_DEFAULT_MASTER = {
+    'kelas-1': {
+        'mapel-2': [
+            { id: 'tp-k1-m2-1', deskripsi: 'Pengenalan Makna Bendera dan Lagu Kebangsaan.' },
+            { id: 'tp-k1-m2-2', deskripsi: 'Aturan dan Norma dalam Keluarga.' },
+			{ id: 'tp-k1-m2-3', deskripsi: 'Manfaat Hidup Tertib dan Taat Aturan.' },
+			{ id: 'tp-k1-m2-4', deskripsi: 'Hak dan Kewajiban.' },
+			{ id: 'tp-k1-m2-5', deskripsi: 'Pengenalan Identitas Diri.' },
+			{ id: 'tp-k1-m2-6', deskripsi: 'Perbedaan sebagai Identitas Persatuan.' },
+			{ id: 'tp-k1-m2-7', deskripsi: 'Karakteristik Lingkungan Tempat Tinggal dan Sekolah.' },
+            { id: 'tp-k1-m2-8', deskripsi: 'Kepedulian dan Tanggung Jawab terhadap Lingkungan.' }
+        ],
+        'mapel-3': [
+            { id: 'tp-k1-m3-1', deskripsi: 'Mengenali dan menyebutkan huruf abjad.' },
+            { id: 'tp-k1-m3-2', deskripsi: 'Membaca suku kata dan kata sederhana.' },
+			{ id: 'tp-k1-m3-3', deskripsi: 'Huruf Kapital dan Huruf Kecil.' },
+			{ id: 'tp-k1-m3-4', deskripsi: 'Pengenalan Suku Kata.' },
+			{ id: 'tp-k1-m3-5', deskripsi: 'Aktivitas Membaca Nyaring.' },
+			{ id: 'tp-k1-m3-6', deskripsi: 'Aktivitas Mendengarkan dan Menanggapi Dongeng.' },
+			{ id: 'tp-k1-m3-7', deskripsi: 'Penulisan Nama dan Kata Sederhana.' },
+			{ id: 'tp-k1-m3-8', deskripsi: 'Aktivitas Berbicara di Depan Kelas.' },
+			{ id: 'tp-k1-m3-9', deskripsi: 'Penjelasan Hubungan Sebab- dan Akibat.' },
+            { id: 'tp-k1-m3-10', deskripsi: 'Menuliskan namanya sendiri.' }
+        ],
+        'mapel-4': [
+            { id: 'tp-k1-m4-1', deskripsi: 'Membilang dan menuliskan lambang bilangan 1-20.' },
+            { id: 'tp-k1-m4-2', deskripsi: 'Melakukan penjumlahan sederhana (hasil di bawah 20).' },
+			{ id: 'tp-k1-m4-3', deskripsi: 'Pengenalan Pola.' },
+			{ id: 'tp-k1-m4-4', deskripsi: 'Pengukuran Panjang.' },
+			{ id: 'tp-k1-m4-5', deskripsi: 'Pengukuran Waktu.' },
+			{ id: 'tp-k1-m4-6', deskripsi: 'Pengukuran Berat.' },
+			{ id: 'tp-k1-m4-7', deskripsi: 'Penyajian Data dalam Bentuk Turus.' },
+			{ id: 'tp-k1-m4-8', deskripsi: 'Dasar Pengolahan Data.' },
+			{ id: 'tp-k1-m4-9', deskripsi: 'Penyajian Data dalam Bentuk Piktogram.' },
+            { id: 'tp-k1-m4-10', deskripsi: 'Mengenal bentuk-bentuk geometri dasar (lingkaran, segitiga, persegi).' }
+        ]
+    },
+    'kelas-2': {
+        'mapel-2': [
+            { id: 'tp-k2-m2-1', deskripsi: 'Pengenalan Makna Bendera dan Lagu Kebangsaan.' },
+            { id: 'tp-k2-m2-2', deskripsi: 'Aturan dan Norma dalam Keluarga.' },
+			{ id: 'tp-k2-m2-3', deskripsi: 'Manfaat Hidup Tertib dan Taat Aturan.' },
+			{ id: 'tp-k2-m2-4', deskripsi: 'Hak dan Kewajiban.' },
+			{ id: 'tp-k2-m2-5', deskripsi: 'Pengenalan Identitas Diri.' },
+			{ id: 'tp-k2-m2-6', deskripsi: 'Perbedaan sebagai Identitas Persatuan.' },
+			{ id: 'tp-k2-m2-7', deskripsi: 'Karakteristik Lingkungan Tempat Tinggal dan Sekolah.' },
+            { id: 'tp-k2-m2-8', deskripsi: 'Kepedulian dan Tanggung Jawab terhadap Lingkungan.' }
+        ],
+        'mapel-3': [
+            { id: 'tp-k2-m3-1', deskripsi: 'Mengenali dan menyebutkan huruf abjad.' },
+            { id: 'tp-k2-m3-2', deskripsi: 'Membaca suku kata dan kata sederhana.' },
+			{ id: 'tp-k2-m3-3', deskripsi: 'Huruf Kapital dan Huruf Kecil.' },
+			{ id: 'tp-k2-m3-4', deskripsi: 'Pengenalan Suku Kata.' },
+			{ id: 'tp-k2-m3-5', deskripsi: 'Aktivitas Membaca Nyaring.' },
+			{ id: 'tp-k2-m3-6', deskripsi: 'Aktivitas Mendengarkan dan Menanggapi Dongeng.' },
+			{ id: 'tp-k2-m3-7', deskripsi: 'Penulisan Nama dan Kata Sederhana.' },
+			{ id: 'tp-k2-m3-8', deskripsi: 'Aktivitas Berbicara di Depan Kelas.' },
+			{ id: 'tp-k2-m3-9', deskripsi: 'Penjelasan Hubungan Sebab- dan Akibat.' },
+            { id: 'tp-k2-m3-10', deskripsi: 'Menuliskan namanya sendiri.' }
+        ],
+        'mapel-4': [
+            { id: 'tp-k2-m4-1', deskripsi: 'Membilang dan menuliskan lambang bilangan 1-20.' },
+            { id: 'tp-k2-m4-2', deskripsi: 'Melakukan penjumlahan sederhana (hasil di bawah 20).' },
+			{ id: 'tp-k2-m4-3', deskripsi: 'Pengenalan Pola.' },
+			{ id: 'tp-k2-m4-4', deskripsi: 'Pengukuran Panjang.' },
+			{ id: 'tp-k2-m4-5', deskripsi: 'Pengukuran Waktu.' },
+			{ id: 'tp-k2-m4-6', deskripsi: 'Pengukuran Berat.' },
+			{ id: 'tp-k2-m4-7', deskripsi: 'Penyajian Data dalam Bentuk Turus.' },
+			{ id: 'tp-k2-m4-8', deskripsi: 'Dasar Pengolahan Data.' },
+			{ id: 'tp-k2-m4-9', deskripsi: 'Penyajian Data dalam Bentuk Piktogram.' }
+        ]
+    },
+    'kelas-3': {
+        'mapel-2': [
+            { id: 'tp-k3-m2-1', deskripsi: 'Pengenalan Makna Bendera dan Lagu Kebangsaan.' },
+            { id: 'tp-k3-m2-2', deskripsi: 'Aturan dan Norma dalam Keluarga.' },
+			{ id: 'tp-k3-m2-3', deskripsi: 'Manfaat Hidup Tertib dan Taat Aturan.' },
+			{ id: 'tp-k3-m2-4', deskripsi: 'Hak dan Kewajiban.' },
+			{ id: 'tp-k3-m2-5', deskripsi: 'Pengenalan Identitas Diri.' },
+			{ id: 'tp-k3-m2-6', deskripsi: 'Perbedaan sebagai Identitas Persatuan.' },
+			{ id: 'tp-k3-m2-7', deskripsi: 'Karakteristik Lingkungan Tempat Tinggal dan Sekolah.' },
+            { id: 'tp-k3-m2-8', deskripsi: 'Kepedulian dan Tanggung Jawab terhadap Lingkungan.' }
+        ],
+        'mapel-3': [
+            { id: 'tp-k3-m3-1', deskripsi: 'Kalimat dengan Urutan SPOK.' },
+            { id: 'tp-k3-m3-2', deskripsi: 'Kalimat Transitif dan Intransitif.' },
+			{ id: 'tp-k3-m3-3', deskripsi: 'HKalimat Aktif dan Pasif.' },
+			{ id: 'tp-k3-m3-4', deskripsi: 'Kalimat Langsung dan Tidak Langsung.' },
+			{ id: 'tp-k3-m3-5', deskripsi: 'Tata Bahasa dan Struktur Kalimat.' },
+			{ id: 'tp-k3-m3-6', deskripsi: 'Unsur Kalimat.' },
+			{ id: 'tp-k3-m3-7', deskripsi: 'Tanda Baca dan Ejaan.' },
+			{ id: 'tp-k3-m3-8', deskripsi: 'Morfologi dan Pembentukan Kata.' },
+			{ id: 'tp-k3-m3-9', deskripsi: 'Gaya Bahasa dan Ekspresi.' },
+            { id: 'tp-k3-m3-10', deskripsi: 'Paragraf dan Teks.' }
+        ],
+        'mapel-4': [
+            { id: 'tp-k3-m4-1', deskripsi: 'Membilang dan menuliskan lambang bilangan 1-500.' },
+            { id: 'tp-k3-m4-2', deskripsi: 'Melakukan penjumlahan sederhana (hasil di bawah 1000).' },
+			{ id: 'tp-k3-m4-3', deskripsi: 'Pengenalan Pola.' },
+			{ id: 'tp-k3-m4-4', deskripsi: 'Kelipatan dan Faktor.' },
+			{ id: 'tp-k3-m4-5', deskripsi: 'Komposisi dan Dekomposisi Bangun Datar.' },
+			{ id: 'tp-k3-m4-6', deskripsi: 'Pengurutan dan Pembandingan Data.' },
+			{ id: 'tp-k3-m4-7', deskripsi: 'Penyajian Data dalam Bentuk Turus.' },
+			{ id: 'tp-k3-m4-8', deskripsi: 'Dasar Pengolahan Data.' },
+			{ id: 'tp-k3-m4-9', deskripsi: 'Penyajian Data dalam Bentuk Piktogram.' },
+            { id: 'tp-k3-m4-10', deskripsi: 'Mengenal bentuk-bentuk geometri dasar (lingkaran, segitiga, persegi).' }
+        ],
+        'mapel-5': [
+            { id: 'tp-k3-m5-1', deskripsi: 'Pancaindra dan Siklus Makhluk Hidup.' },
+            { id: 'tp-k3-m5-2', deskripsi: 'Energi dan Perubahan Wujud Zat.' },
+			{ id: 'tp-k3-m5-3', deskripsi: 'Gaya dan Gerak.' },
+			{ id: 'tp-k3-m5-4', deskripsi: 'Masyarakat, Budaya, dan Kearifan Lokal Indonesia.' },
+			{ id: 'tp-k3-m5-5', deskripsi: 'Uang.' },
+			{ id: 'tp-k3-m5-6', deskripsi: 'Cuaca, Musim, dan Perubahan Iklim.' },
+			{ id: 'tp-k3-m5-7', deskripsi: 'Geografi dan Bentang Alam.' }
+        ],
+        'mapel-8': [
+            { id: 'tp-k3-m4-1', deskripsi: 'Vocabulary and Grammar (Counting with Numbers, Using Prepositions of Place, Using Can for Abilities, Using Adverbs of Frequency).' },
+            { id: 'tp-k3-m4-2', deskripsi: 'Listening (Daily Activities, Time and Schedules, Directions and Locations, Reading Simple Texts, Writing about Time and Daily Activities).' },
+			{ id: 'tp-k3-m4-3', deskripsi: 'Speaking (Talking about Time and Daily Activities, Talking About Objects, Talking About Public Places and Transportation).' }
+        ]
+    },
+    'kelas-4': {
+        'mapel-2': [
+            { id: 'tp-k4-m2-1', deskripsi: 'Pengenalan Makna Bendera dan Lagu Kebangsaan.' },
+            { id: 'tp-k4-m2-2', deskripsi: 'Aturan dan Norma dalam Keluarga.' },
+			{ id: 'tp-k4-m2-3', deskripsi: 'Manfaat Hidup Tertib dan Taat Aturan.' },
+			{ id: 'tp-k4-m2-4', deskripsi: 'Hak dan Kewajiban.' },
+			{ id: 'tp-k4-m2-5', deskripsi: 'Pengenalan Identitas Diri.' },
+			{ id: 'tp-k4-m2-6', deskripsi: 'Perbedaan sebagai Identitas Persatuan.' },
+			{ id: 'tp-k4-m2-7', deskripsi: 'Karakteristik Lingkungan Tempat Tinggal dan Sekolah.' },
+            { id: 'tp-k4-m2-8', deskripsi: 'Kepedulian dan Tanggung Jawab terhadap Lingkungan.' }
+        ],
+        'mapel-3': [
+            { id: 'tp-k4-m3-1', deskripsi: 'Menemukan ide pokok dalam sebuah paragraf.' },
+            { id: 'tp-k4-m3-2', deskripsi: 'Menggunakan kalimat majemuk setara.' },
+            { id: 'tp-k4-m3-3', deskripsi: 'Menulis surat pribadi sederhana.' }
+        ],
+        'mapel-4': [
+            { id: 'tp-k4-m4-1', deskripsi: 'Menggunakan operasi perkalian dan pembagian.' },
+            { id: 'tp-k4-m4-2', deskripsi: 'Memahami konsep pecahan senilai.' },
+            { id: 'tp-k4-m4-3', deskripsi: 'Mengukur sudut menggunakan busur derajat.' }
+        ],
+        'mapel-5': [
+            { id: 'tp-k4-m5-1', deskripsi: 'Pancaindra dan Siklus Makhluk Hidup.' },
+            { id: 'tp-k4-m5-2', deskripsi: 'Energi dan Perubahan Wujud Zat.' },
+			{ id: 'tp-k4-m5-3', deskripsi: 'Gaya dan Gerak.' },
+			{ id: 'tp-k4-m5-4', deskripsi: 'Masyarakat, Budaya, dan Kearifan Lokal Indonesia.' },
+			{ id: 'tp-k4-m5-5', deskripsi: 'Uang.' },
+			{ id: 'tp-k4-m5-6', deskripsi: 'Cuaca, Musim, dan Perubahan Iklim.' },
+			{ id: 'tp-k4-m5-7', deskripsi: 'Geografi dan Bentang Alam.' }
+        ],
+        'mapel-8': [
+            { id: 'tp-k4-m4-1', deskripsi: 'Vocabulary and Grammar (Counting with Numbers, Using Prepositions of Place, Using Can for Abilities, Using Adverbs of Frequency).' },
+            { id: 'tp-k4-m4-2', deskripsi: 'Listening (Daily Activities, Time and Schedules, Directions and Locations, Reading Simple Texts, Writing about Time and Daily Activities).' },
+			{ id: 'tp-k4-m4-3', deskripsi: 'Speaking (Talking about Time and Daily Activities, Talking About Objects, Talking About Public Places and Transportation).' }
+        ]
+    },
+    'kelas-5': {
+        'mapel-2': [
+            { id: 'tp-k5-m2-1', deskripsi: 'Sejarah Pancasila.' },
+			{ id: 'tp-k5-m2-2', deskripsi: 'Tokoh Perumus Pancasila.' },
+			{ id: 'tp-k5-m2-3', deskripsi: 'Norma, Hak, dan Kewajiban.' },
+			{ id: 'tp-k5-m2-4', deskripsi: 'Musyawarah dan Pengambilan Keputusan.' },
+			{ id: 'tp-k5-m2-5', deskripsi: 'Bahasa sebagai Perekat Bangsa.' },
+			{ id: 'tp-k5-m2-6', deskripsi: 'Keragaman Budaya Daerah.' },
+			{ id: 'tp-k5-m2-7', deskripsi: 'Kota/Kabupaten dan Provinsi.' },
+            { id: 'tp-k5-m2-8', deskripsi: 'Gotong Royong.' }
+        ],
+        'mapel-3': [
+            { id: 'tp-k5-m3-1', deskripsi: 'Awalan, Akhiran, dan Imbuhan.' },
+            { id: 'tp-k5-m3-2', deskripsi: 'Penggunaan Huruf Kapital.' },
+			{ id: 'tp-k5-m3-3', deskripsi: 'Ejaan dan Bentuk Kata (katahubung, kata sifat, kata tanya).' },
+			{ id: 'tp-k5-m3-4', deskripsi: 'Kalimat Perintah, Kalimat Majemuk, Kalimat langsung tidak langsung, Kalimat saran dan tanggapan.' },
+			{ id: 'tp-k5-m3-5', deskripsi: 'Teknik Membaca Cepat (Skimming dan Scanning).' },
+			{ id: 'tp-k5-m3-6', deskripsi: 'Perbedaan Opini dan Fakta.' },
+			{ id: 'tp-k5-m3-7', deskripsi: 'Penulisan teks (eksplanasi, Eksposisi, Deskripsi).' },
+            { id: 'tp-k5-m3-8', deskripsi: 'Penulisan Laporan Hasil Pengamatan.' }
+        ],
+        'mapel-4': [
+            { id: 'tp-k5-m4-1', deskripsi: 'Bilangan Cacah Hingga 100.000.' },
+			{ id: 'tp-k5-m4-2', deskripsi: 'Operasi Hitung Bilangan Cacah Hingga 100.000.' },
+			{ id: 'tp-k5-m4-3', deskripsi: 'Bilangan Prima, KPK, dan FPB.' },
+			{ id: 'tp-k5-m4-4', deskripsi: 'Bilangan Pecahan.' },
+			{ id: 'tp-k5-m4-5', deskripsi: 'Operasi Aritmatika: Penjumlahan dan Pengurangan.' },
+			{ id: 'tp-k5-m4-6', deskripsi: 'Operasi Aritmatika: Perkalian dan Pembagian.' },
+			{ id: 'tp-k5-m4-7', deskripsi: 'Keliling dan Luas Bangun Datar.' },
+            { id: 'tp-k5-m4-8', deskripsi: 'Pengurutan dan Pembandingan Data.' },
+			{ id: 'tp-k5-m4-9', deskripsi: 'Penyajian Data dalam Bentuk Tabel dan Piktogram.' },
+			{ id: 'tp-k5-m4-10', deskripsi: 'Peluang.' }
+        ],
+        'mapel-5': [
+            { id: 'tp-k5-m5-1', deskripsi: 'Sistem Organ Tubuh dan Kesehatan.' },
+			{ id: 'tp-k5-m5-2', deskripsi: 'Air, Ekosistem, dan Lingkungan.' },
+			{ id: 'tp-k5-m5-3', deskripsi: 'Penghematan Energi dan Perubahan Iklim.' },
+			{ id: 'tp-k5-m5-4', deskripsi: 'Letak dan Kondisi Geografis Indonesia.' },
+			{ id: 'tp-k5-m5-5', deskripsi: 'Pengaruh Letak Geografis Indonesia pada Masyarakat.' },
+			{ id: 'tp-k5-m5-6', deskripsi: 'Keragaman Budaya Nasional.' },
+			{ id: 'tp-k5-m5-7', deskripsi: 'Produksi, Konsumsi, dan Distribusi.' }
+        ],
+        'mapel-8': [
+            { id: 'tp-k5-m8-1', deskripsi: 'Vocabulary and Grammar (Food, Drinks, Price, and Shopping, Describing Quantity, Date and Months).' },
+			{ id: 'tp-k5-m8-2', deskripsi: 'Listening (Conversation about Family and School, Conversation about Food, Drinks, and Health).' },
+			{ id: 'tp-k5-m8-3', deskripsi: 'Reading (Reading Descriptive Texts, Reading Informational Texts, Reading Stories).' },
+			{ id: 'tp-k5-m8-4', deskripsi: 'Writing (Writing Simple Sentences, Writing Short Descriptive Texts, Making Posters).' },
+			{ id: 'tp-k5-m8-5', deskripsi: 'Speaking (Introducing Myself and Others, Asking and Giving Information , Asking for Permission).' }
+        ],
+        'mapel-9': [
+            { id: 'tp-k5-m9-1', deskripsi: 'Menyanyikan lagu Sirih Kuning.' },
+			{ id: 'tp-k5-m9-2', deskripsi: 'Memahami Gambang Kromong.' },
+			{ id: 'tp-k5-m9-3', deskripsi: 'Monas.' },
+			{ id: 'tp-k5-m9-4', deskripsi: 'Bir Pletok.' },
+			{ id: 'tp-k5-m9-5', deskripsi: 'Tugu Jakarta.' },
+			{ id: 'tp-k5-m9-6', deskripsi: 'Permainan Betawi (Bentengan, Tak Kadal Lobang).' },
+			{ id: 'tp-k5-m9-7', deskripsi: 'Maen Pukul.' },
+			{ id: 'tp-k5-m9-8', deskripsi: 'Transportasi Umum.' }
+        ],
+        'mapel-10': [
+            { id: 'tp-k5-m10-1', deskripsi: 'Menerapkan pemecahan masalah dalam kehidupan sehari-hari.' },
+			{ id: 'tp-k5-m10-2', deskripsi: 'Memahami konsep berpikir Komputasional.' },
+			{ id: 'tp-k5-m10-3', deskripsi: 'Menuliskan urutan Instruksi Secara Logis.' },
+			{ id: 'tp-k5-m10-4', deskripsi: 'Memahami Konsep Dasar Teknologi Digital.' },
+			{ id: 'tp-k5-m10-5', deskripsi: 'Memahami Perangkat Keras dan Perangkat Lunak Komputer.' },
+			{ id: 'tp-k5-m10-6', deskripsi: 'Memahami Konsep Dasar Kecerdasan Artifisial.' },
+			{ id: 'tp-k5-m10-7', deskripsi: 'Memahami Perbedaan Komputer dan Manusia dalam Penginderaan.' },
+			{ id: 'tp-k5-m10-8', deskripsi: 'Memahami Mesin Cerdas vs Mesin Non Cerdas.' },
+			{ id: 'tp-k5-m10-9', deskripsi: 'Memahami Manfaat Kecerdasan Artifisial dalam Kehidupan Sehari-hari.' },
+			{ id: 'tp-k5-m10-10', deskripsi: 'Menerapkan Konsep Klasifikasi dalam Kehidupan Sehari-hari.' }
+        ]
+    },
+    'kelas-6': {
+        'mapel-2': [
+            { id: 'tp-k6-m2-1', deskripsi: 'Sejarah Pancasila.' },
+			{ id: 'tp-k6-m2-2', deskripsi: 'Tokoh Perumus Pancasila.' },
+			{ id: 'tp-k6-m2-3', deskripsi: 'Norma, Hak, dan Kewajiban.' },
+			{ id: 'tp-k6-m2-4', deskripsi: 'Musyawarah dan Pengambilan Keputusan.' },
+			{ id: 'tp-k6-m2-5', deskripsi: 'Bahasa sebagai Perekat Bangsa.' },
+			{ id: 'tp-k6-m2-6', deskripsi: 'Keragaman Budaya Daerah.' },
+			{ id: 'tp-k6-m2-7', deskripsi: 'Kota/Kabupaten dan Provinsi.' },
+            { id: 'tp-k6-m2-8', deskripsi: 'Gotong Royong.' }
+        ],
+        'mapel-3': [
+            { id: 'tp-k6-m3-1', deskripsi: 'Awalan, Akhiran, dan Imbuhan.' },
+            { id: 'tp-k6-m3-2', deskripsi: 'Penggunaan Huruf Kapital.' },
+			{ id: 'tp-k6-m3-3', deskripsi: 'Ejaan dan Bentuk Kata (katahubung, kata sifat, kata tanya).' },
+			{ id: 'tp-k6-m3-4', deskripsi: 'Kalimat Perintah, Kalimat Majemuk, Kalimat langsung tidak langsung, Kalimat saran dan tanggapan.' },
+			{ id: 'tp-k6-m3-5', deskripsi: 'Teknik Membaca Cepat (Skimming dan Scanning).' },
+			{ id: 'tp-k6-m3-6', deskripsi: 'Perbedaan Opini dan Fakta.' },
+			{ id: 'tp-k6-m3-7', deskripsi: 'Penulisan teks (eksplanasi, Eksposisi, Deskripsi).' },
+            { id: 'tp-k6-m3-8', deskripsi: 'Penulisan Laporan Hasil Pengamatan.' }
+        ],
+        'mapel-4': [
+            { id: 'tp-k6-m4-1', deskripsi: 'Bilangan Cacah Hingga 100.000.' },
+			{ id: 'tp-k6-m4-2', deskripsi: 'Operasi Hitung Bilangan Cacah Hingga 100.000.' },
+			{ id: 'tp-k6-m4-3', deskripsi: 'Bilangan Prima, KPK, dan FPB.' },
+			{ id: 'tp-k6-m4-4', deskripsi: 'Bilangan Pecahan.' },
+			{ id: 'tp-k6-m4-5', deskripsi: 'Operasi Aritmatika: Penjumlahan dan Pengurangan.' },
+			{ id: 'tp-k6-m4-6', deskripsi: 'Operasi Aritmatika: Perkalian dan Pembagian.' },
+			{ id: 'tp-k6-m4-7', deskripsi: 'Keliling dan Luas Bangun Datar.' },
+            { id: 'tp-k6-m4-8', deskripsi: 'Pengurutan dan Pembandingan Data.' },
+			{ id: 'tp-k6-m4-9', deskripsi: 'Penyajian Data dalam Bentuk Tabel dan Piktogram.' },
+			{ id: 'tp-k6-m4-10', deskripsi: 'Peluang.' }
+        ],
+        'mapel-5': [
+            { id: 'tp-k6-m5-1', deskripsi: 'Sistem Organ Tubuh dan Kesehatan.' },
+			{ id: 'tp-k6-m5-2', deskripsi: 'Air, Ekosistem, dan Lingkungan.' },
+			{ id: 'tp-k6-m5-3', deskripsi: 'Penghematan Energi dan Perubahan Iklim.' },
+			{ id: 'tp-k6-m5-4', deskripsi: 'Letak dan Kondisi Geografis Indonesia.' },
+			{ id: 'tp-k6-m5-5', deskripsi: 'Pengaruh Letak Geografis Indonesia pada Masyarakat.' },
+			{ id: 'tp-k6-m5-6', deskripsi: 'Keragaman Budaya Nasional.' },
+			{ id: 'tp-k6-m5-7', deskripsi: 'Produksi, Konsumsi, dan Distribusi.' }
+        ],
+        'mapel-8': [
+            { id: 'tp-k6-m8-1', deskripsi: 'Vocabulary and Grammar (Food, Drinks, Price, and Shopping, Describing Quantity, Date and Months).' },
+			{ id: 'tp-k6-m8-2', deskripsi: 'Listening (Conversation about Family and School, Conversation about Food, Drinks, and Health).' },
+			{ id: 'tp-k6-m8-3', deskripsi: 'Reading (Reading Descriptive Texts, Reading Informational Texts, Reading Stories).' },
+			{ id: 'tp-k6-m8-4', deskripsi: 'Writing (Writing Simple Sentences, Writing Short Descriptive Texts, Making Posters).' },
+			{ id: 'tp-k6-m8-5', deskripsi: 'Speaking (Introducing Myself and Others, Asking and Giving Information , Asking for Permission).' }
+        ]
+    }
+};
+
+const DEFAULT_PREDIKAT = [
+    { dari: 90, sampai: 100, predikat: 'Sangat Baik' },
+    { dari: 71, sampai: 89, predikat: 'Baik' },
+    { dari: 61, sampai: 70, predikat: 'Cukup' },
+    { dari: 0, sampai: 60, predikat: 'Perlu Peningkatan' }
+];
+
+const getPredikatForNilai = (mapelId, nilai, dataRapor) => {
+    if (typeof nilai !== 'number' || isNaN(nilai)) return '';
+    const rentangPredikat = (dataRapor.predikat && dataRapor.predikat[mapelId]) ? dataRapor.predikat[mapelId] : DEFAULT_PREDIKAT;
+    for (const rentang of rentangPredikat) {
+        if (nilai >= rentang.dari && nilai <= rentang.sampai) { return rentang.predikat; }
+    }
+    return '';
+};
+
+const getDefaultData = () => ({
+    'infoDasar': {
+        'namaSekolah': 'SDN Lubang Buaya 01',
+        'logoSekolah': '',
+        'npsn': '123456',
+        'jenjang': 'Sekolah Dasar',
+        'alamat': 'Jl. Yusufiyah No. 50, Lubang Buaya',
+        'desaKelurahan': 'Lubang Buaya',
+        'kecamatan': 'Cipayung',
+        'kabupatenKota': 'Jakarta Timur',
+        'provinsi': 'DKI Jakarta',
+        'website': 'www.bangbin.id',
+        'email': 'bangbin@edu.jakarta.go.id',
+        'telpon': '',
+        'kepalaSekolah': 'Rizki Arlini, M.Pd',
+        'nipKepsek': '196508171990031005',
+        'namaGuru': 'Bintang A. Permana',
+        'nipGuru': '081310051985',
+        'whatsappGuru': '6281310051985',
+        'kelas': 'V A',
+        'fase': 'C',
+        'semester': '1',
+        'tahunAjaran': '2025/2026',
+        'tanggalRaporDepan': '',
+        'tanggalRaporNilai': '',
+        'kelasAktif': 'kelas-5'
+    },
+    'dataSiswa': [
+        { 'id': 'siswa-1', 'nama': 'Dhoy Edu', 'nis': '12345', 'nisn': '0051234567', 'kelamin': 'Laki-laki', 'agama': 'Islam', 'ttl': 'Jakarta, 01-01-2015' },
+        { 'id': 'siswa-2', 'nama': 'Rizal Mahardika', 'nis': '12346', 'nisn': '0051234568', 'kelamin': 'Laki-laki', 'agama': 'Islam', 'ttl': 'Bandung, 02-02-2015' },
+        { 'id': 'siswa-3', 'nama': 'Bintang Adhi Permana', 'nis': '12347', 'nisn': '0051234569', 'kelamin': 'Laki-laki', 'agama': 'Protestan', 'ttl': 'Surabaya, 03-03-2015' },
+        { 'id': 'siswa-4', 'nama': 'Ronal Stefanus Siregar', 'nis': '12348', 'nisn': '0051234570', 'kelamin': 'Laki-laki', 'agama': 'Katholik', 'ttl': 'Medan, 04-04-2015' },
+        { 'id': 'siswa-5', 'nama': 'I Wayan Yogi', 'nis': '12349', 'nisn': '0051234571', 'kelamin': 'Laki-laki', 'agama': 'Hindu', 'ttl': 'Denpasar, 05-05-2015' },
+        { 'id': 'siswa-6', 'nama': 'Edi Brata', 'nis': '12351', 'nisn': '0051234572', 'kelamin': 'Laki-laki', 'agama': 'Budha', 'ttl': 'Semarang, 06-06-2015' },
+        { 'id': 'siswa-7', 'nama': 'Yoga Adi Pratama', 'nis': '12352', 'nisn': '0051234573', 'kelamin': 'Laki-laki', 'agama': 'Konghucu', 'ttl': 'Bogor, 06-06-2015' },
+        { 'id': 'siswa-8', 'nama': 'Didik Rahmadi', 'nis': '12353', 'nisn': '0051234574', 'kelamin': 'Perempuan', 'agama': 'Budha', 'ttl': 'Pandeglang, 06-06-2015' },
+        { 'id': 'siswa-9', 'nama': 'Muslim Mackbook', 'nis': '12354', 'nisn': '0051234575', 'kelamin': 'Laki-laki', 'agama': 'Konghucu', 'ttl': 'Fakfak, 07-07-2015' },
+        { 'id': 'siswa-10', 'nama': 'Ika Nirmala', 'nis': '12355', 'nisn': '0051234576', 'kelamin': 'Laki-laki', 'agama': 'Protestan', 'ttl': 'Nabire, 06-06-2015' }
+    ],
+
+    mataPelajaran: [
+        { id: 'mapel-agama-1', nama: 'Pendidikan Agama Islam dan Budi Pekerti', singkat: 'PAI', agama: 'Islam' },
+		{ id: 'mapel-agama-2', nama: 'Pendidikan Agama Protestan dan Budi Pekerti', singkat: 'PAP', agama: 'Protestan' },
+		{ id: 'mapel-agama-3', nama: 'Pendidikan Agama Katholik dan Budi Pekerti', singkat: 'PAK', agama: 'Katholik' },
+		{ id: 'mapel-agama-4', nama: 'Pendidikan Agama Hindu dan Budi Pekerti', singkat: 'PAH', agama: 'Hindu' },
+		{ id: 'mapel-agama-5', nama: 'Pendidikan Agama Budha dan Budi Pekerti', singkat: 'PAB', agama: 'Budha' },
+		{ id: 'mapel-agama-6', nama: 'Pendidikan Agama Konghucu dan Budi Pekerti', singkat: 'PKong', agama: 'Konghucu' },
+        { id: 'mapel-2', nama: 'Pendidikan Pancasila', singkat: 'PP', agama: null },
+        { id: 'mapel-3', nama: 'Bahasa Indonesia', singkat: 'BI', agama: null },
+        { id: 'mapel-4', nama: 'Matematika', singkat: 'MTK', agama: null },
+        { id: 'mapel-5', nama: 'Ilmu Pengetahuan Alam dan Sosial', singkat: 'IPAS', agama: null },
+        { id: 'mapel-6', nama: 'Seni dan Budaya', singkat: 'SB', agama: null },
+        { id: 'mapel-7', nama: 'Pendidikan Jasmani Olahraga dan Kesehatan', singkat: 'PJOK', agama: null },
+        { id: 'mapel-8', nama: 'Bahasa Inggris', singkat: 'BIng', agama: null },
+		{ id: 'mapel-9', nama: 'Pendidikan Lingkungan dan Budaya Jakarta', singkat: 'PLBJ', agama: null },
+		{ id: 'mapel-10', nama: 'Koding dan Kecerdasan Artifisial', singkat: 'KKA', agama: null },
+		{ id: 'mapel-11', nama: 'Mulok 3', singkat: 'M3', agama: null }
+    ],
+
+    ekstrakurikuler: [
+        { id: 'eskul-1', nama: 'Pramuka' }, { id: 'eskul-2', nama: 'Seni Tari' }, { id: 'eskul-3', nama: 'Mancing' },
+        { id: 'eskul-4', nama: 'Gaming' }, { id: 'eskul-5', nama: 'Touring' }, { id: 'eskul-6', nama: 'Turu' },
+    ],
+    kokurikuler: [
+        { id: 'koku-1', nama: 'Senam Sehat' }, { id: 'koku-2', nama: 'Peduli Lingkungan' },
+        { id: 'koku-3', nama: 'Rekayasa Teknologi' }
+    ],
+    dimensiKokurikuler: {
+        iman: { nama: "Keimanan dan Ketakwaan terhadap Tuhan YME", tujuan: ["Menunjukkan keyakinan terhadap Tuhan YME", "Menghayati nilai-nilai akhlak mulia", "Menjaga hubungan harmonis", "Menghargai dan merawat lingkungan", "Mengembangkan sikap syukur dan sabar", "Menerapkan nilai-nilai keagamaan", "Berperilaku jujur, adil, dan bertanggung jawab"]},
+        warga: { nama: "Kewargaan", tujuan: ["Menunjukkan rasa bangga terhadap identitas bangsa", "Menghargai keberagaman", "Menaati hukum dan norma", "Berpartisipasi menjaga persatuan", "Menerapkan prinsip hidup berkelanjutan", "Berkontribusi menjaga perdamaian", "Mengembangkan kesadaran hak dan kewajiban"]},
+        kritis: { nama: "Penalaran Kritis", tujuan: ["Mengembangkan rasa ingin tahu", "Menerapkan berpikir logis dan analitis", "Menganalisis informasi secara kritis", "Membangun argumen yang logis", "Memanfaatkan literasi dan numerasi", "Mengevaluasi berbagai solusi", "Mengidentifikasi bias dan kesalahan logika"]},
+        kreatif: { nama: "Kreativitas", tujuan: ["Menghasilkan gagasan orisinal", "Mengembangkan produk inovatif", "Menerapkan berpikir divergen", "Memadukan berbagai disiplin ilmu", "Mengekspresikan ide", "Beradaptasi dengan perubahan", "Menerima umpan balik"]},
+        kolaborasi: { nama: "Kolaborasi", tujuan: ["Menunjukkan sikap peduli dan empati", "Bekerja sama dalam tim", "Berkomunikasi efektif dalam kelompok", "Membangun hubungan positif", "Berbagi sumber daya dan pengetahuan", "Menyelesaikan konflik secara konstruktif", "Berpartisipasi dalam kegiatan sosial"]},
+        mandiri: { nama: "Kemandirian", tujuan: ["Bertanggung jawab atas tugas", "Mengambil inisiatif", "Beradaptasi dengan tantangan", "Mengelola waktu dan sumber daya", "Mengembangkan disiplin diri", "Meningkatkan problem-solving mandiri", "Membangun motivasi intrinsik"]},
+        sehat: { nama: "Kesehatan", tujuan: ["Menerapkan pola hidup bersih dan sehat", "Memahami pentingnya kebugaran jasmani", "Mengenali tanda-tanda gangguan kesehatan", "Menjaga keseimbangan fisik dan mental", "Menghindari perilaku berisiko", "Berkontribusi menjaga kebersihan lingkungan", "Mengembangkan kebiasaan makan bergizi"]},
+        komunikasi: { nama: "Komunikasi", tujuan: ["Menyimak dengan aktif", "Membaca secara kritis", "Berbicara dengan jelas dan santun", "Menulis dengan struktur yang baik", "Menggunakan media digital bertanggung jawab", "Menyesuaikan gaya komunikasi", "Menerapkan etika komunikasi"]}
+    },
+
+    'nilai': {},
+    'tujuanPembelajaran': {}, 
+    'tujuanKokurikuler': {}, 
+    'nilaiKokurikuler': {},
+    'deskripsiKokurikuler': {},
+    'predikat': {},
+	'pembobotan': {},
+    'predikatKokurikuler': {},
+    'pelengkap': { 'absensi': {}, 'catatanWaliKelas': {}, 'kesehatan': {}, 'prestasi': [], 'kokurikuler': {}, 'ekstrakurikuler': {}, 'kenaikanKelas': {} }
+});
+
+function escapeHtml(value) {
+    return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+function normalisasiData(tersimpan) {
+    const awal = getDefaultData();
+    const infoDasar = { ...awal.infoDasar, ...tersimpan?.infoDasar };
+    delete infoDasar.passwordSekolah; // Abaikan kredensial dari cadangan 6.1.
+    infoDasar.semester = String(infoDasar.semester || '1');
+    return {
+        ...awal,
+        ...tersimpan,
+        infoDasar,
+        pelengkap: { ...awal.pelengkap, ...tersimpan?.pelengkap }
+    };
+}
+
+const loadData = async () => {
+    const db = await initDB();
+    try {
+        const tersimpan = await new Promise((resolve, reject) => {
+            const request = db.transaction(STORE_NAME).objectStore(STORE_NAME).get(STORAGE_KEY);
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+        return normalisasiData(tersimpan);
+    } finally {
+        db.close();
+    }
+};
+
+// Semua perubahan dibaca dan ditulis dalam satu transaksi untuk pengaturan sekolah.
+async function tulisData(operation) {
+    let db;
+    try {
+        db = await initDB();
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.oncomplete = resolve;
+            tx.onabort = () => reject(tx.error || new Error('Transaksi dibatalkan.'));
+            operation(tx.objectStore(STORE_NAME));
+        });
+    } catch (error) {
+        showModal({ title: 'Gagal menyimpan', message: 'Periksa izin atau ruang penyimpanan browser, lalu coba lagi.', type: 'error' });
+        throw error;
+    } finally {
+        db?.close();
+    }
+}
+
+const saveData = data => tulisData(store => store.put(normalisasiData(data), STORAGE_KEY));
+
+function updateInfoDasar(perubahan) {
+    return tulisData(store => {
+        const request = store.get(STORAGE_KEY);
+        request.onsuccess = () => {
+            const data = normalisasiData(request.result);
+            Object.assign(data.infoDasar, perubahan);
+            store.put(data, STORAGE_KEY);
+        };
+    });
+}
+
+function kelasTingkatAkhir(info) {
+    return ['kelas-6', 'kelas-9', 'kelas-12'].includes(info.kelasAktif);
+}
+
+const backupData = async () => {
+    const dataToBackup = await loadData();
+    const dataString = JSON.stringify(dataToBackup, null, 2);
+    const blob = new Blob([dataString], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    
+    const link = document.createElement('a');
+    const tahunAjaran = (dataToBackup.infoDasar.tahunAjaran || 'Tahun').replace(/[\/\\?%*:|"<>]/g, '-');
+    const timestamp = new Date().toISOString().slice(0, 10);
+
+    link.href = url;
+    link.download = `backup_rapor_${tahunAjaran}_${timestamp}.json`;
+    link.click();
+
+    URL.revokeObjectURL(url);
+    await showModal({
+        title: 'Backup Berhasil',
+        message: 'Data Anda telah berhasil diunduh.',
+        type: 'success'
+    });
+};
+
+const restoreData = async (event) => {
+    const inputElement = event.target;
+    const file = inputElement.files[0];
+    if (!file) return;
+
+    const isConfirmed = await showModal({
+        title: 'Konfirmasi Restore',
+        message: 'Yakin ingin me-restore data? <b>Semua data yang ada akan ditimpa.</b>',
+        type: 'confirm',
+        confirmText: 'Ya, Restore',
+        showCancelButton: true
+    });
+
+    if (!isConfirmed) {
+        inputElement.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+        try {
+            const data = JSON.parse(e.target.result);
+            if (data && data.infoDasar && Array.isArray(data.dataSiswa)) {
+                await saveData(data);
+                await showModal({
+                    title: 'Restore Berhasil',
+                    message: 'Data berhasil di-restore! Halaman akan dimuat ulang.',
+                    type: 'success',
+                    confirmText: 'Muat Ulang'
+                });
+                location.reload();
+            } else {
+                await showModal({ title: 'Error', message: 'Format file backup tidak valid!', type: 'error' });
+            }
+        } catch (error) {
+            await showModal({ title: 'Error Membaca File', message: 'Terjadi kesalahan: ' + error.message, type: 'error' });
+        } finally {
+            inputElement.value = '';
+        }
+    };
+    reader.readAsText(file);
+};
+
+const resetAllData = async () => {
+    const isConfirmed = await showModal({
+        title: 'Konfirmasi Reset',
+        message: 'Anda akan menghapus <b>SEMUA</b> data. Pastikan Anda sudah backup.<br><br>Yakin?',
+        type: 'error',
+        confirmText: 'Ya, Hapus Semua',
+        showCancelButton: true
+    });
+
+    if (isConfirmed) {
+        try {
+            await tulisData(store => store.delete(STORAGE_KEY));
+            await showModal({
+                title: 'Reset Berhasil',
+                message: 'Semua data telah dihapus. Aplikasi akan dimulai ulang.',
+                type: 'success',
+                confirmText: 'Mulai Ulang'
+            });
+            location.reload();
+        } catch (e) {
+            await showModal({ title: 'Error', message: 'Gagal mereset data.', type: 'error' });
+        }
+    }
+};
+
+const setupGlobalButtons = () => {
+    const backupButton = document.getElementById('backupButton');
+    if (backupButton) {
+        backupButton.addEventListener('click', backupData);
+    }
+
+    const restoreInput = document.getElementById('restoreFile');
+    if (restoreInput) {
+        restoreInput.addEventListener('change', restoreData); 
+    }
+
+    const resetButton = document.getElementById('resetButton');
+    if (resetButton) {
+        resetButton.addEventListener('click', resetAllData);
+    }
+};
+
+document.addEventListener('DOMContentLoaded', setupGlobalButtons);

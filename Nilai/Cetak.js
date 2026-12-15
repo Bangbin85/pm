@@ -7,7 +7,7 @@ let currentDownloadActionSPA = null;
 const DEFAULT_LOGO_URL_SPA = 'https://www.kemendikdasmen.go.id/web/image/website/21/favicon?unique=c3563e4';
 
 function memuatModulCetak() {
-    injectCetakModals(); // Menyuntikkan DOM & CSS Khusus Cetak
+    injectCetakModals();
     renderDaftarCetakSiswa();
     if (!isCetakInitialized) {
         setupEventCetakSPA();

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Downloader Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link id="favicon" rel="icon" type="image/x-icon" href="../../Bangbin.png"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+        .progress-bar { transition: width 0.3s ease; }
+    </style>
+    <link rel="stylesheet" href="./bangbin-ui.css">
+</head>
+<body data-page="downloader" class="bg-slate-900 text-white min-h-screen flex flex-col items-center justify-center p-6">
+
+    <!-- Main Card -->
+    <div class="glass w-full max-w-lg p-8 rounded-3xl shadow-2xl animate-fade-in text-center">
+        <div class="mb-6 flex flex-col items-center">
+            <img src="../../Bangbin.png" 
+                    alt="Profile" 
+                    class="shake-hover mb-2"
+                    style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; cursor: pointer;" 
+                    onclick="openPaymentModal()"
+                    title="Klik untuk melihat info donasi">
+            <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+                Bangbin Github Downloader
+            </h1>
+            <p class="text-slate-400 mt-1 text-sm">Unduh direktori GitHub sebagai ZIP dengan sekali klik.</p>
+        </div>
+
+        <!-- URL Input -->
+        <div class="space-y-3">
+            <label for="url" class="download-label">URL folder GitHub</label>
+            <input id="url" type="text" placeholder="https://github.com/user/repo/tree/branch/folder"
+                class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition placeholder-slate-500">
+
+            <button onclick="startDownload()" id="btnDownload"
+                class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 py-3 rounded-xl font-bold transition transform hover:scale-105 active:scale-95 shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2">
+                <i class="fas fa-download"></i>
+                <span id="btnText">Unduh Sekarang</span>
+            </button>
+        </div>
+
+        <!-- Progress -->
+        <div id="progressSection" class="hidden mt-5 text-left">
+            <div class="flex justify-between text-xs text-slate-400 mb-1">
+                <span id="progressLabel">Memproses...</span>
+                <span id="progressCount"></span>
+            </div>
+            <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                <div id="progressBar" class="progress-bar bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div id="statusBox" class="hidden mt-4 px-4 py-3 rounded-xl text-sm text-left"></div>
+
+        <!-- Footer Buttons -->
+        <div class="mt-7 flex justify-center gap-6 border-t border-slate-700/50 pt-5">
+            <button onclick="toggleModal('modalInfo')" class="text-slate-400 hover:text-white text-sm transition">
+                <i class="fas fa-circle-info mr-1"></i> Cara Pakai
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Modal: Info -->
+    <div id="modalInfo" class="hidden fixed inset-0 flex items-center justify-center bg-black/60 p-4 z-50" onclick="closeModalOutside(event,'modalInfo')">
+        <div class="glass p-6 rounded-2xl max-w-sm w-full text-left">
+            <h2 class="text-lg font-bold mb-3">📖 Cara Menggunakan</h2>
+            <ol class="text-sm text-slate-300 space-y-2 list-decimal list-inside">
+                <li>Buka GitHub, navigasi ke folder yang ingin diunduh.</li>
+                <li>Salin URL dari browser (format: <code class="text-blue-400 text-xs">github.com/user/repo/tree/branch/folder</code>).</li>
+                <li>Tempel URL ke kolom input, lalu klik <strong>Unduh Sekarang</strong>.</li>
+                <li>File ZIP akan otomatis terunduh.</li>
+            </ol>
+            <p class="text-xs text-slate-500 mt-4">💡 Tambahkan Token GitHub untuk meningkatkan batas API dari 60 menjadi 5.000 request/jam.</p>
+            <button onclick="toggleModal('modalInfo')" class="mt-4 w-full bg-slate-700 py-2 rounded-lg hover:bg-slate-600 transition text-sm">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Modal: Token -->
+    <div id="modalToken" class="hidden fixed inset-0 flex items-center justify-center bg-black/60 p-4 z-50" onclick="closeModalOutside(event,'modalToken')">
+        <div class="glass p-6 rounded-2xl max-w-sm w-full text-left">
+            <h2 class="text-lg font-bold mb-1">🔑 GitHub Personal Access Token</h2>
+            <p class="text-xs text-slate-400 mb-4">
+                Opsional, tapi disarankan. Buat token di:<br>
+                <a href="https://github.com/settings/tokens" target="_blank" class="text-blue-400 hover:underline">github.com/settings/tokens</a>
+                (cukup centang scope <code class="text-green-400">repo</code>)
+            </p>
+            <input id="tokenInput" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+                class="w-full bg-slate-800 p-3 rounded-xl mb-3 border border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+            <div class="flex gap-2">
+                <button onclick="saveToken()" class="flex-1 bg-blue-600 py-2 rounded-xl font-bold hover:bg-blue-500 transition text-sm">
+                    <i class="fas fa-save mr-1"></i> Simpan
+                </button>
+                <button onclick="clearToken()" class="flex-1 bg-slate-700 py-2 rounded-xl hover:bg-slate-600 transition text-sm">
+                    <i class="fas fa-trash mr-1"></i> Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ──────────────────────────────────────────────
+    //  Token Management
+    // ──────────────────────────────────────────────
+    window.onload = () => {
+        const t = localStorage.getItem('gh_token');
+        if (t) {
+            document.getElementById('tokenInput').value = t;
+            document.getElementById('btnToken').innerHTML = '<i class="fas fa-key mr-1 text-green-400"></i> Token ✓';
+        }
+    };
+
+    function saveToken() {
+        const t = document.getElementById('tokenInput').value.trim();
+        if (t) {
+            localStorage.setItem('gh_token', t);
+            document.getElementById('btnToken').innerHTML = '<i class="fas fa-key mr-1 text-green-400"></i> Token ✓';
+            showStatus('✅ Token berhasil disimpan!', 'success');
+        }
+        toggleModal('modalToken');
+    }
+
+    function clearToken() {
+        localStorage.removeItem('gh_token');
+        document.getElementById('tokenInput').value = '';
+        document.getElementById('btnToken').innerHTML = '<i class="fas fa-key mr-1"></i> Token';
+        toggleModal('modalToken');
+        showStatus('🗑️ Token dihapus.', 'info');
+    }
+
+    // ──────────────────────────────────────────────
+    //  Modal
+    // ──────────────────────────────────────────────
+    function toggleModal(id) { document.getElementById(id).classList.toggle('hidden'); }
+    function closeModalOutside(e, id) { if (e.target.id === id) toggleModal(id); }
+
+    // ──────────────────────────────────────────────
+    //  UI Helpers
+    // ──────────────────────────────────────────────
+    function showStatus(msg, type) {
+        const el = document.getElementById('statusBox');
+        const styles = {
+            success: 'bg-green-900/50 border border-green-700/50 text-green-300',
+            error:   'bg-red-900/50 border border-red-700/50 text-red-300',
+            info:    'bg-slate-700/50 border border-slate-600/50 text-slate-300',
+            warn:    'bg-yellow-900/50 border border-yellow-700/50 text-yellow-300',
+        };
+        el.className = `mt-4 px-4 py-3 rounded-xl text-sm text-left ${styles[type] || styles.info}`;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+    }
+
+    function setProgress(cur, total, label) {
+        document.getElementById('progressSection').classList.remove('hidden');
+        document.getElementById('progressBar').style.width = total > 0 ? `${Math.round(cur / total * 100)}%` : '5%';
+        document.getElementById('progressLabel').textContent = label || 'Memproses...';
+        document.getElementById('progressCount').textContent = total > 0 ? `${cur} / ${total} file` : '';
+    }
+
+    function setLoading(on) {
+        const btn = document.getElementById('btnDownload');
+        const txt = document.getElementById('btnText');
+        btn.disabled = on;
+        btn.style.opacity = on ? '0.7' : '1';
+        txt.textContent = on ? 'Sedang mengunduh...' : 'Unduh Sekarang';
+    }
+
+    function resetUI() {
+        document.getElementById('progressSection').classList.add('hidden');
+        document.getElementById('progressBar').style.width = '0%';
+        document.getElementById('statusBox').classList.add('hidden');
+    }
+
+    // ──────────────────────────────────────────────
+    //  URL Parser
+    // ──────────────────────────────────────────────
+    function parseGitHubUrl(raw) {
+        // Remove trailing slash
+        const url = raw.replace(/\/$/, '');
+        // Match: github.com/{owner}/{repo}/tree/{branch}/{path?}
+        const m = url.match(/github\.com\/([^\/]+)\/([^\/]+)\/tree\/([^\/]+)\/?(.*)$/);
+        if (!m) return null;
+        return { owner: m[1], repo: m[2], branch: m[3], path: m[4] || '' };
+    }
+
+    // ──────────────────────────────────────────────
+    //  GitHub API
+    // ──────────────────────────────────────────────
+    async function ghFetch(url, token) {
+        const headers = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch(url, { headers });
+        if (res.status === 403) throw new Error('Rate limit tercapai. Tambahkan GitHub Token untuk melanjutkan.');
+        if (res.status === 404) throw new Error('Repositori atau cabang tidak ditemukan. Periksa kembali URL.');
+        if (res.status === 401) throw new Error('Token tidak valid atau tidak memiliki akses.');
+        if (!res.ok) throw new Error(`API Error: HTTP ${res.status}`);
+        return res.json();
+    }
+
+    // ──────────────────────────────────────────────
+    //  Main Download
+    // ──────────────────────────────────────────────
+    async function startDownload() {
+        resetUI();
+        const rawUrl  = document.getElementById('url').value.trim();
+        const token   = localStorage.getItem('gh_token') || '';
+
+        if (!rawUrl) {
+            showStatus('⚠️ Harap masukkan URL GitHub terlebih dahulu.', 'warn');
+            return;
+        }
+
+        const parsed = parseGitHubUrl(rawUrl);
+        if (!parsed) {
+            showStatus('❌ Format URL tidak dikenali.\nGunakan: https://github.com/user/repo/tree/branch/folder', 'error');
+            return;
+        }
+
+        const { owner, repo, branch, path } = parsed;
+        setLoading(true);
+
+        try {
+            // 1. Get recursive file tree
+            setProgress(0, 0, 'Mengambil daftar file dari GitHub...');
+            showStatus(`⏳ Menghubungkan ke "${owner}/${repo}" cabang "${branch}"...`, 'info');
+
+            const treeUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
+            const tree    = await ghFetch(treeUrl, token);
+
+            if (tree.truncated) {
+                showStatus('⚠️ Direktori sangat besar — daftar file mungkin tidak lengkap (>100.000 item).', 'warn');
+            }
+
+            // 2. Filter only files (blobs) under target path
+            const prefix = path ? path + '/' : '';
+            const files  = tree.tree.filter(f =>
+                f.type === 'blob' && (prefix === '' || f.path.startsWith(prefix))
+            );
+
+            if (files.length === 0) {
+                showStatus('❌ Tidak ada file ditemukan di path tersebut. Pastikan URL menunjuk ke folder yang benar.', 'error');
+                setLoading(false);
+                return;
+            }
+
+            showStatus(`📂 Ditemukan ${files.length} file. Mengunduh...`, 'info');
+
+            // 3. Download each file & add to ZIP
+            const zip = new JSZip();
+            let done  = 0;
+
+            for (const file of files) {
+                const shortName = file.path.split('/').pop();
+                setProgress(done, files.length, `↓ ${shortName}`);
+
+                const rawFileUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${file.path}`;
+                const headers    = {};
+                if (token) headers['Authorization'] = `Bearer ${token}`;
+
+                const resp = await fetch(rawFileUrl, { headers });
+                if (!resp.ok) throw new Error(`Gagal mengunduh file: ${file.path} (HTTP ${resp.status})`);
+
+                const blob    = await resp.blob();
+                const zipPath = prefix ? file.path.slice(prefix.length) : file.path;
+                zip.file(zipPath, blob);
+
+                done++;
+                setProgress(done, files.length, `↓ ${shortName}`);
+            }
+
+            setProgress(files.length, files.length, 'Membuat arsip ZIP...');
+            const zipBlob  = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+            const zipName  = `${repo}${path ? '-' + path.replace(/\//g, '-') : ''}.zip`;
+            const anchor   = document.createElement('a');
+            anchor.href    = URL.createObjectURL(zipBlob);
+            anchor.download = zipName;
+            anchor.click();
+            URL.revokeObjectURL(anchor.href);
+
+            showStatus(`✅ Selesai! ${files.length} file diunduh sebagai "${zipName}".`, 'success');
+
+        } catch (err) {
+            console.error(err);
+            showStatus(`❌ ${err.message}`, 'error');
+        } finally {
+            setLoading(false);
+        }
+    }
+    </script>
+</body>
+</html>

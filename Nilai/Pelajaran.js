@@ -4,8 +4,8 @@
 
 let isPelajaranEventsInitialized = false;
 
-function memuatModulPelajaran() {
-    renderSemuaDaftar();
+async function memuatModulPelajaran() {
+    await renderSemuaDaftar();
     
     if (!isPelajaranEventsInitialized) {
         setupEventPelajaran();
@@ -13,8 +13,8 @@ function memuatModulPelajaran() {
     }
 }
 
-function renderSemuaDaftar() {
-    const dataRapor = typeof loadData === 'function' ? loadData() : {};
+async function renderSemuaDaftar() {
+    const dataRapor = typeof loadData === 'function' ? await loadData() : {};
     
     // 1. Render Mata Pelajaran
     const bodyMapel = document.getElementById('bodyMapel');
@@ -104,7 +104,7 @@ function setupEventPelajaran() {
     if (formMapel) {
         formMapel.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const dataRapor = loadData();
+            const dataRapor = await loadData();
             if (!dataRapor.mataPelajaran) dataRapor.mataPelajaran = [];
             
             const isAgama = document.getElementById('isAgama').value === 'agama';
@@ -115,10 +115,10 @@ function setupEventPelajaran() {
                 agama: isAgama ? document.getElementById('jenisAgama').value : null
             });
             
-            saveData(dataRapor);
+            await saveData(dataRapor);
             formMapel.reset();
             pilihAgamaWrapper.style.display = 'none';
-            renderSemuaDaftar();
+            await renderSemuaDaftar();
             perbaruiDropdownSidebar(dataRapor); // Update menu dropdown di sidebar
         });
     }
@@ -128,7 +128,7 @@ function setupEventPelajaran() {
     if (formEkstra) {
         formEkstra.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const dataRapor = loadData();
+            const dataRapor = await loadData();
             if (!dataRapor.ekstrakurikuler) dataRapor.ekstrakurikuler = [];
             
             dataRapor.ekstrakurikuler.push({
@@ -136,9 +136,9 @@ function setupEventPelajaran() {
                 nama: document.getElementById('namaEkstra').value.trim()
             });
             
-            saveData(dataRapor);
+            await saveData(dataRapor);
             formEkstra.reset();
-            renderSemuaDaftar();
+            await renderSemuaDaftar();
         });
     }
 
@@ -147,7 +147,7 @@ function setupEventPelajaran() {
     if (formKoku) {
         formKoku.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const dataRapor = loadData();
+            const dataRapor = await loadData();
             if (!dataRapor.kokurikuler) dataRapor.kokurikuler = [];
             
             dataRapor.kokurikuler.push({
@@ -155,19 +155,18 @@ function setupEventPelajaran() {
                 nama: document.getElementById('namaKoku').value.trim()
             });
             
-            saveData(dataRapor);
+            await saveData(dataRapor);
             formKoku.reset();
-            renderSemuaDaftar();
-            perbaruiDropdownSidebar(dataRapor); // Update menu dropdown di sidebar
+            await renderSemuaDaftar();
+            perbaruiDropdownSidebar(dataRapor);
         });
     }
 
-    // Form Edit Submit
     const formEditItem = document.getElementById('formEditItem');
     if (formEditItem) {
         formEditItem.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const dataRapor = loadData();
+            const dataRapor = await loadData();
             const type = document.getElementById('editItemType').value;
             const id = document.getElementById('editItemId').value;
             const newName = document.getElementById('editItemNama').value.trim();
@@ -188,18 +187,17 @@ function setupEventPelajaran() {
                 if (koku) koku.nama = newName;
             }
 
-            saveData(dataRapor);
+            await saveData(dataRapor);
             tutupModalEditItem();
-            renderSemuaDaftar();
+            await renderSemuaDaftar();
             perbaruiDropdownSidebar(dataRapor);
             
             if (typeof showModal === 'function') {
-                showModal({ title: 'Tersimpan', message: 'Perubahan berhasil disimpan.', type: 'success' });
+                await showModal({ title: 'Tersimpan', message: 'Perubahan berhasil disimpan.', type: 'success' });
             }
         });
     }
-    
-    // Tampilan dinamis dropdown edit agama
+
     document.getElementById('editIsAgama').addEventListener('change', (e) => {
         document.getElementById('editPilihAgamaWrapper').style.display = e.target.value === 'agama' ? 'block' : 'none';
     });
@@ -220,18 +218,17 @@ async function hapusItemData(kategoriArray, id) {
         if (!confirm('Yakin ingin menghapus item ini?')) return;
     }
 
-    const dataRapor = loadData();
+    const dataRapor = await loadData();
     if (dataRapor[kategoriArray]) {
         dataRapor[kategoriArray] = dataRapor[kategoriArray].filter(item => item.id !== id);
-        saveData(dataRapor);
-        renderSemuaDaftar();
+        await saveData(dataRapor);
+        await renderSemuaDaftar();
         perbaruiDropdownSidebar(dataRapor);
     }
 }
 
-// FUNGSI MODAL EDIT
-function bukaModalEditItem(type, id) {
-    const dataRapor = loadData();
+async function bukaModalEditItem(type, id) {
+    const dataRapor = await loadData();
     document.getElementById('editItemType').value = type;
     document.getElementById('editItemId').value = id;
     const extraFields = document.getElementById('editMapelExtraFields');
@@ -270,17 +267,22 @@ function tutupModalEditItem() {
     document.getElementById('formEditItem').reset();
 }
 
-// Memperbarui dropdown di Input Nilai secara real-time
 function perbaruiDropdownSidebar(dataRapor) {
-    const selectMapel = document.getElementById('pilihMapelSection');
-    const selectKoku = document.getElementById('pilihKokuSection');
-    
-    if (selectMapel) {
-        selectMapel.innerHTML = '<option value="">-- Pilih Mata Pelajaran --</option>';
-        (dataRapor.mataPelajaran || []).forEach(m => selectMapel.add(new Option(m.nama, m.id)));
-    }
-    if (selectKoku) {
-        selectKoku.innerHTML = '<option value="">-- Pilih Kegiatan Projek --</option>';
-        (dataRapor.kokurikuler || []).forEach(k => selectKoku.add(new Option(k.nama, k.id)));
+    const menus = [
+        ['pilihMapelSection', 'lembarPenilaianMapel', dataRapor.mataPelajaran, '-- Pilih Mata Pelajaran --'],
+        ['pilihKokuSection', 'lembarPenilaianKoku', dataRapor.kokurikuler, '-- Pilih Kegiatan Projek --']
+    ];
+    for (const [id, lembarId, items, label] of menus) {
+        const select = document.getElementById(id);
+        const sebelumnya = select.value;
+        select.replaceChildren(new Option(label, ''));
+        items.forEach(item => select.add(new Option(item.nama, item.id)));
+        select.value = sebelumnya;
+        if (!select.value) {
+            select.value = '';
+            const lembar = document.getElementById(lembarId);
+            lembar.replaceChildren();
+            lembar.style.display = 'none';
+        }
     }
 }

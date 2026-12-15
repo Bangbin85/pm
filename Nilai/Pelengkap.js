@@ -4,9 +4,9 @@
 
 let isPelengkapInitialized = false;
 
-function memuatModulPelengkap() {
+async function memuatModulPelengkap() {
     renderKerangkaPelengkap();
-    renderSemuaDataPelengkap();
+    await renderSemuaDataPelengkap();
     
     if (!isPelengkapInitialized) {
         setupEventPelengkap();
@@ -16,9 +16,7 @@ function memuatModulPelengkap() {
 
 // 1. MEMBUAT KERANGKA UI SECARA DINAMIS
 function renderKerangkaPelengkap() {
-    const section = document.getElementById('data-pelengkap');
-    
-    // Mencegah duplikasi render jika sudah ada
+    const section = document.getElementById('data-pelengkap');    
     if (document.getElementById('wrapperModulPelengkap')) return;
 
     section.innerHTML = `
@@ -32,7 +30,6 @@ function renderKerangkaPelengkap() {
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                <!-- KOTAK ABSENSI -->
                 <div class="card-section kompak" style="margin-bottom: 0;">
                     <div class="form-section-title kompak"><i class="fa-solid fa-calendar-xmark"></i> <span>Rekap Absensi</span></div>
                     <div style="overflow-x: auto; max-height: 50vh; border: 1px solid #e2e8f0; border-radius: 8px;">
@@ -51,7 +48,6 @@ function renderKerangkaPelengkap() {
                     </div>
                 </div>
 
-                <!-- KOTAK CATATAN WALI KELAS -->
                 <div class="card-section kompak" style="margin-bottom: 0;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                         <div class="form-section-title kompak" style="margin-bottom: 0;"><i class="fa-solid fa-comment-dots"></i> <span>Catatan Wali Kelas</span></div>
@@ -71,7 +67,6 @@ function renderKerangkaPelengkap() {
                     </div>
                 </div>
 
-                <!-- KOTAK PRESTASI SISWA -->
                 <div class="card-section kompak" style="grid-column: 1 / -1;">
                     <div class="form-section-title kompak"><i class="fa-solid fa-trophy"></i> <span>Prestasi Kelas</span></div>
                     <form id="formPrestasiSpa" style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 15px; background: #f8faff; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
@@ -99,7 +94,6 @@ function renderKerangkaPelengkap() {
                     </div>
                 </div>
 
-                <!-- KOTAK STATUS AKHIR TAHUN (Hanya muncul jika Semester 2) -->
                 <div id="sectionStatusAkhirSpa" class="card-section kompak" style="grid-column: 1 / -1; display: none;">
                     <div class="form-section-title kompak"><i class="fa-solid fa-graduation-cap"></i> <span id="judulStatusAkhirSpa">Status Akhir Tahun</span></div>
                     <div style="overflow-x: auto; max-height: 40vh; border: 1px solid #e2e8f0; border-radius: 8px;">
@@ -111,7 +105,6 @@ function renderKerangkaPelengkap() {
                 </div>
             </div>
             
-            <!-- CONTAINER UNTUK MODAL -->
             <div id="modalPelengkapContainer"></div>
             
             <style>
@@ -125,18 +118,16 @@ function renderKerangkaPelengkap() {
 }
 
 // 2. MEMUAT & MERENDER DATA
-function renderSemuaDataPelengkap() {
-    const dataRapor = loadData();
+async function renderSemuaDataPelengkap() {
+    const dataRapor = await loadData();
     const dataSiswa = (dataRapor.dataSiswa || []).filter(s => s.nama && s.nama.trim() !== '');
 
-    // Pastikan struktur objek ada
     if (!dataRapor.pelengkap) dataRapor.pelengkap = {};
     if (!dataRapor.pelengkap.absensi) dataRapor.pelengkap.absensi = {};
     if (!dataRapor.pelengkap.catatanWaliKelas) dataRapor.pelengkap.catatanWaliKelas = {};
     if (!dataRapor.pelengkap.prestasi) dataRapor.pelengkap.prestasi = [];
     if (!dataRapor.pelengkap.kenaikanKelas) dataRapor.pelengkap.kenaikanKelas = {};
 
-    // A. Render Absensi
     const tbodyAbsen = document.getElementById('bodyAbsensiSpa');
     tbodyAbsen.innerHTML = '';
     dataSiswa.forEach((siswa, i) => {
@@ -167,13 +158,11 @@ function renderSemuaDataPelengkap() {
     // C. Render Prestasi
     renderPrestasiSPA(dataRapor);
 
-    // D. Render Status Akhir (Hanya Semester 2)
     const sectionStatus = document.getElementById('sectionStatusAkhirSpa');
     if (dataRapor.infoDasar?.semester === '2') {
-        const kelas = dataRapor.infoDasar.kelas || '';
-        const isKelas6 = kelas.includes('6') || kelas.toUpperCase().includes('VI');
-        const labelNaik = isKelas6 ? 'Lulus' : 'Naik Kelas';
-        const labelTidakNaik = isKelas6 ? 'Mengulang' : 'Tidak Naik Kelas';
+        const isKelasAkhir = kelasTingkatAkhir(dataRapor.infoDasar);
+        const labelNaik = isKelasAkhir ? 'Lulus' : 'Naik Kelas';
+        const labelTidakNaik = isKelasAkhir ? 'Mengulang' : 'Tidak Naik Kelas';
 
         document.getElementById('judulStatusAkhirSpa').textContent = `Status Akhir Tahun Ajaran ${dataRapor.infoDasar.tahunAjaran || ''}`;
         
@@ -247,7 +236,7 @@ function setupEventPelengkap() {
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
         btn.disabled = true;
 
-        const dataRapor = loadData();
+        const dataRapor = await loadData();
         if (!dataRapor.pelengkap) dataRapor.pelengkap = {};
         if (!dataRapor.pelengkap.absensi) dataRapor.pelengkap.absensi = {};
         if (!dataRapor.pelengkap.catatanWaliKelas) dataRapor.pelengkap.catatanWaliKelas = {};
@@ -256,8 +245,9 @@ function setupEventPelengkap() {
         // Ambil Absensi
         document.querySelectorAll('#bodyAbsensiSpa input').forEach(input => {
             const { siswaId, type } = input.dataset;
-            if (!dataRapor.pelengkap.absensi[siswaId]) dataRapor.pelengkap.absensi[siswaId] = {};
-            dataRapor.pelengkap.absensi[siswaId][type] = input.value;
+            const parsedVal = parseInt(input.value, 10);
+            dataRapor.pelengkap.absensi[siswaId] ??= {};
+            dataRapor.pelengkap.absensi[siswaId][type] = (isNaN(parsedVal) || parsedVal < 0) ? 0 : parsedVal;
         });
 
         // Ambil Catatan
@@ -272,27 +262,27 @@ function setupEventPelengkap() {
             });
         }
 
-        saveData(dataRapor);
+        await saveData(dataRapor);
         btn.innerHTML = oriHTML;
         btn.disabled = false;
 
         if (typeof showModal === 'function') {
-            showModal({ title: 'Tersimpan', message: 'Semua data pelengkap berhasil disimpan.', type: 'success' });
+            await showModal({ title: 'Tersimpan', message: 'Semua data pelengkap berhasil disimpan.', type: 'success' });
         }
     });
 
     // B. Tambah Prestasi
-    document.getElementById('formPrestasiSpa').addEventListener('submit', (e) => {
+    document.getElementById('formPrestasiSpa').addEventListener('submit', async (e) => {
         e.preventDefault();
         const jenis = document.getElementById('inputJenisPrestasi').value.trim();
         const ket = document.getElementById('inputKetPrestasi').value.trim();
         
-        const dataRapor = loadData();
+        const dataRapor = await loadData();
         if (!dataRapor.pelengkap) dataRapor.pelengkap = {};
         if (!dataRapor.pelengkap.prestasi) dataRapor.pelengkap.prestasi = [];
         
         dataRapor.pelengkap.prestasi.push({ jenis: jenis, keterangan: ket });
-        saveData(dataRapor);
+        await saveData(dataRapor);
         
         document.getElementById('inputJenisPrestasi').value = '';
         document.getElementById('inputKetPrestasi').value = '';
@@ -313,9 +303,9 @@ function setupEventPelengkap() {
         }
 
         if (confirmed) {
-            const dataRapor = loadData();
+            const dataRapor = await loadData();
             dataRapor.pelengkap.prestasi.splice(idx, 1);
-            saveData(dataRapor);
+            await saveData(dataRapor);
             renderPrestasiSPA(dataRapor);
         }
     });
@@ -406,9 +396,9 @@ function setupEventPelengkap() {
         document.getElementById('modalPelengkapContainer').innerHTML = html;
 
         // Eksekusi Unduh Template
-        document.getElementById('btnDownloadTemplatePelengkap').addEventListener('click', () => {
+        document.getElementById('btnDownloadTemplatePelengkap').addEventListener('click', async () => {
             if (typeof XLSX === 'undefined') { alert("Library XLSX belum dimuat!"); return; }
-            const dataRapor = loadData();
+            const dataRapor = await loadData();
             const dataSiswa = (dataRapor.dataSiswa || []).filter(s => s.nama && s.nama.trim() !== '');
 
             const absensiHeader = [['id_siswa', 'nama_siswa', 'sakit', 'izin', 'alpha']];
@@ -428,7 +418,6 @@ function setupEventPelengkap() {
         });
 
         // Eksekusi Impor File
-        // Eksekusi Impor File
         document.getElementById('btnProsesImporPelengkap').addEventListener('click', () => {
             const fileInput = document.getElementById('fileInputPelengkapSpa');
             if (!fileInput.files || fileInput.files.length === 0) {
@@ -442,7 +431,7 @@ function setupEventPelengkap() {
                 try {
                     const data = new Uint8Array(e.target.result);
                     const workbook = XLSX.read(data, { type: 'array' });
-                    const dataRapor = loadData();
+                    const dataRapor = await loadData();
                     const dataSiswa = dataRapor.dataSiswa || [];
                     let importedDataCount = 0;
 
@@ -479,11 +468,11 @@ function setupEventPelengkap() {
                     }
                     
                     if (importedDataCount > 0) {
-                        saveData(dataRapor);
-                        renderSemuaDataPelengkap(); // Render Ulang
+                        await saveData(dataRapor);
+                        await renderSemuaDataPelengkap(); // Render Ulang
                         document.getElementById('modalImporPelengkapSpa').remove();
                         if (typeof showModal === 'function') {
-                            showModal({ title: 'Berhasil', message: 'Data Absensi dan Catatan berhasil diimpor.', type: 'success' });
+                            await showModal({ title: 'Berhasil', message: 'Data Absensi dan Catatan berhasil diimpor.', type: 'success' });
                         }
                     } else {
                         alert('Tidak ada data yang cocok untuk diimpor. Pastikan ID Siswa valid.');

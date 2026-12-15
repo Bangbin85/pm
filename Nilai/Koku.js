@@ -9,10 +9,14 @@ function memuatModulKoku() {
         setupEventKoku();
         isKokuEventsInitialized = true;
     }
+    const select = document.getElementById('pilihKokuSection');
+    if (select && select.value) {
+        return renderTabelKokurikuler(select.value);
+    }
 }
 
 function setupEventKoku() {
-    document.getElementById('pilihKokuSection').addEventListener('change', (e) => {
+    document.getElementById('pilihKokuSection').addEventListener('change', async (e) => {
         const kokuId = e.target.value;
         const wadah = document.getElementById('lembarPenilaianKoku');
         if (!kokuId) {
@@ -21,7 +25,7 @@ function setupEventKoku() {
             return;
         }
         wadah.style.display = 'block';
-        renderTabelKokurikuler(kokuId);
+        await renderTabelKokurikuler(kokuId);
     });
 }
 
@@ -30,8 +34,9 @@ function getPredikatOptionsKoku(dataRapor, kokuId) {
     return dataRapor.predikatKokurikuler?.[kokuId] || DEFAULT_PREDIKAT_KOKURIKULER;
 }
 
-function renderTabelKokurikuler(kokuId) {
-    const dataRapor = loadData();
+async function renderTabelKokurikuler(kokuId) {
+    const dataRapor = await loadData();
+    if (document.getElementById('pilihKokuSection').value !== kokuId) return;
     const dataSiswa = (dataRapor.dataSiswa || []).filter(s => s.nama && s.nama.trim() !== '');
     const kokuObj = (dataRapor.kokurikuler || []).find(k => k.id === kokuId);
     const kokuNama = kokuObj ? kokuObj.nama : 'Kegiatan Tidak Diketahui';
@@ -80,7 +85,7 @@ function renderTabelKokurikuler(kokuId) {
     // Header Dimensi Dinamis
     dimensionKeys.forEach(key => {
         let optionsHtml = '<option value="">Set Semua</option>';
-        currentPredikatOptions.forEach(opt => optionsHtml += `<option value="${opt}">${opt}</option>`);
+        currentPredikatOptions.forEach(opt => optionsHtml += `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`);
         
         const namaDimensi = dataRapor.dimensiKokurikuler[key]?.nama || key;
         html += `<th style="padding: 10px; border: 1px solid #ddd; width: 15%;">
@@ -106,7 +111,7 @@ function renderTabelKokurikuler(kokuId) {
             const savedPredikat = dataRapor.nilaiKokurikuler?.[kelasAktif]?.[semester]?.[siswa.id]?.[kokuId]?.[key] || '';
             let optionsHtml = '<option value="">-- Pilih --</option>';
             currentPredikatOptions.forEach(opt => {
-                optionsHtml += `<option value="${opt}" ${savedPredikat === opt ? 'selected' : ''}>${opt}</option>`;
+                optionsHtml += `<option value="${escapeHtml(opt)}" ${savedPredikat === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`;
             });
             html += `<td style="padding: 0; border: 1px solid #ddd; background: #f8faff;">
                         <select class="predikat-siswa-koku" data-siswa-id="${siswa.id}" data-dimensi-key="${key}" style="width: 100%; height: 100%; min-height: 40px; padding: 5px; border: none; background: transparent; text-align: center; cursor: pointer; outline: none;">
@@ -131,8 +136,7 @@ function renderTabelKokurikuler(kokuId) {
     // ==========================================
 
     const updateDeskripsiSemuaSiswa = () => {
-        const dRapor = loadData();
-        dataSiswa.forEach(siswa => updateDeskripsiSiswaKoku(siswa.id, siswa.nama, kokuId, dRapor));
+        dataSiswa.forEach(siswa => updateDeskripsiSiswaKoku(siswa.id, siswa.nama, kokuId, dataRapor));
     };
 
     // A. Filter Pencarian
@@ -145,16 +149,16 @@ function renderTabelKokurikuler(kokuId) {
 
     // B. Perubahan Predikat Individu
     wadah.querySelectorAll('.predikat-siswa-koku').forEach(select => {
-        select.addEventListener('change', (e) => {
+        select.addEventListener('change', async (e) => {
             const siswaId = e.target.dataset.siswaId;
             const siswa = dataSiswa.find(s => s.id === siswaId);
-            updateDeskripsiSiswaKoku(siswaId, siswa.nama, kokuId, loadData());
+            updateDeskripsiSiswaKoku(siswaId, siswa.nama, kokuId, dataRapor);
         });
     });
 
     // C. Bulk Update (Set Semua)
     wadah.querySelectorAll('.bulk-update-koku').forEach(select => {
-        select.addEventListener('change', (e) => {
+        select.addEventListener('change', async (e) => {
             const dimensiKey = e.target.dataset.dimensiKey;
             const value = e.target.value;
             if (!value) return;
@@ -177,7 +181,7 @@ function renderTabelKokurikuler(kokuId) {
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
         btn.disabled = true;
 
-        const dRapor = loadData();
+        const dRapor = await loadData();
         const aktifKelas = dRapor.infoDasar?.kelasAktif || 'kelas-1';
         const aktifSemester = dRapor.infoDasar?.semester || '1';
 
@@ -209,12 +213,12 @@ function renderTabelKokurikuler(kokuId) {
             dRapor.deskripsiKokurikuler[aktifKelas][aktifSemester][siswaId][kokuId] = deskripsi;
         });
 
-        saveData(dRapor);
+        await saveData(dRapor);
         btn.innerHTML = oriHtml;
         btn.disabled = false;
         
         if (typeof showModal === 'function') {
-            showModal({ title: 'Tersimpan', message: 'Nilai dan Deskripsi berhasil disimpan.', type: 'success' });
+            await showModal({ title: 'Tersimpan', message: 'Nilai dan Deskripsi berhasil disimpan.', type: 'success' });
         }
     });
 
@@ -230,7 +234,7 @@ function renderTabelKokurikuler(kokuId) {
     });
 
     // F. Modal Sesuaikan Predikat
-    document.getElementById('btnPredikatKokuSpa').addEventListener('click', () => {
+    document.getElementById('btnPredikatKokuSpa').addEventListener('click', async () => {
         let predikatHtml = `
             <div id="modalKustomPredikatKoku" class="modal-backdrop show">
                 <div class="modal-content" style="max-width: 400px;">
@@ -245,7 +249,7 @@ function renderTabelKokurikuler(kokuId) {
         currentPredikatOptions.forEach(p => {
             predikatHtml += `
                 <div class="koku-pred-row" style="display:flex; gap:10px; margin-bottom:10px;">
-                    <input type="text" class="form-control kompak koku-p-teks" value="${p}" required style="flex-grow:1;">
+                    <input type="text" class="form-control kompak koku-p-teks" value="${escapeHtml(p)}" required style="flex-grow:1;">
                     <button type="button" class="btn-save kompak" style="background:#ef4444; color:white; padding: 8px 12px;" onclick="this.parentElement.remove()"><i class="fa-solid fa-trash"></i></button>
                 </div>`;
         });
@@ -272,22 +276,22 @@ function renderTabelKokurikuler(kokuId) {
             `);
         });
 
-        document.getElementById('btnSimpanPredikatKoku').addEventListener('click', () => {
+        document.getElementById('btnSimpanPredikatKoku').addEventListener('click', async () => {
             const newPredikats = Array.from(document.querySelectorAll('#modalKustomPredikatKoku .koku-p-teks'))
                                       .map(input => input.value.trim()).filter(val => val !== '');
             
-            const dRapor = loadData();
+            const dRapor = await loadData();
             if (newPredikats.length === 0) {
                 if(dRapor.predikatKokurikuler) delete dRapor.predikatKokurikuler[kokuId];
             } else {
                 if (!dRapor.predikatKokurikuler) dRapor.predikatKokurikuler = {};
                 dRapor.predikatKokurikuler[kokuId] = newPredikats;
             }
-            saveData(dRapor);
+            await saveData(dRapor);
             document.getElementById('modalKustomPredikatKoku').remove();
             
             // Re-render UI
-            renderTabelKokurikuler(kokuId);
+            await renderTabelKokurikuler(kokuId);
         });
     });
 

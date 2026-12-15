@@ -5,9 +5,9 @@
 let isEkstraEventsInitialized = false;
 const opsiPredikatEkstra = ['Sangat Baik', 'Baik', 'Cukup', 'Perlu Peningkatan'];
 
-function memuatModulEkstra() {
+async function memuatModulEkstra() {
     renderKerangkaEkstra();
-    renderTabelEkstra();
+    await renderTabelEkstra();
     
     if (!isEkstraEventsInitialized) {
         setupEventEkstra();
@@ -62,8 +62,8 @@ function renderKerangkaEkstra() {
 }
 
 // 2. MERENDER TABEL DATA
-function renderTabelEkstra() {
-    const dataRapor = loadData();
+async function renderTabelEkstra() {
+    const dataRapor = await loadData();
     const dataSiswa = dataRapor.dataSiswa || [];
     const dataEkstra = dataRapor.ekstrakurikuler || [];
     
@@ -72,7 +72,6 @@ function renderTabelEkstra() {
     
     if (!thead || !tbody) return;
 
-    // Header HTML
     let headerRow1 = `<tr><th rowspan="2" style="padding: 10px; border: 1px solid #ddd; background: var(--primary-color); color: white; position: sticky; top: 0; z-index: 5; width: 4%;">No</th>
                           <th rowspan="2" style="padding: 10px; border: 1px solid #ddd; background: var(--primary-color); color: white; position: sticky; top: 0; z-index: 5; text-align: left; width: 15%;">Nama Siswa</th>`;
     let headerRow2 = `<tr style="background: #e0f2fe; color: #0369a1;">`;
@@ -100,7 +99,6 @@ function renderTabelEkstra() {
     headerRow2 += `</tr>`;
     thead.innerHTML = headerRow1 + headerRow2;
 
-    // Body HTML
     tbody.innerHTML = '';
     if (dataSiswa.length === 0) {
         tbody.innerHTML = `<tr><td colspan="${dataEkstra.length * 2 + 2}" style="padding: 20px; text-align: center;">Belum ada data siswa.</td></tr>`;
@@ -129,7 +127,7 @@ function renderTabelEkstra() {
                     <select class="select-ekstra-spa" data-siswa-id="${siswa.id}" data-eskul-id="${eskul.id}" data-type="predikat">${predikatOptionsHTML}</select>
                 </td>
                 <td style="padding: 0; border: 1px solid #ddd; background: #f8faff;">
-                    <input type="text" class="input-ekstra-spa" placeholder="Capaian kompetensi..." value="${nilaiTersimpan.deskripsi || ''}" data-siswa-id="${siswa.id}" data-eskul-id="${eskul.id}" data-type="deskripsi">
+                    <input type="text" class="input-ekstra-spa" placeholder="Capaian kompetensi..." value="${escapeHtml(nilaiTersimpan.deskripsi)}" data-siswa-id="${siswa.id}" data-eskul-id="${eskul.id}" data-type="deskripsi">
                 </td>
             `;
         });
@@ -148,14 +146,13 @@ function renderTabelEkstra() {
             document.querySelectorAll(`select.select-ekstra-spa[data-eskul-id="${eskulId}"][data-type="predikat"]`).forEach(target => {
                 target.value = nilaiBaru;
             });
-            e.target.value = ''; // Kembalikan ke default
+            e.target.value = '';
         });
     });
 }
 
 // 3. LOGIKA & EVENT LISTENER
 function setupEventEkstra() {
-    // A. Fitur Pencarian
     document.getElementById('filterNamaSiswaEkstra').addEventListener('input', (e) => {
         const query = e.target.value.toLowerCase();
         document.querySelectorAll('.baris-siswa-ekstra').forEach(row => {
@@ -163,14 +160,13 @@ function setupEventEkstra() {
         });
     });
 
-    // B. Fitur Simpan
     document.getElementById('btnSimpanEkstraSpa').addEventListener('click', async () => {
         const btn = document.getElementById('btnSimpanEkstraSpa');
         const oriHTML = btn.innerHTML;
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
         btn.disabled = true;
 
-        const dataRapor = loadData();
+        const dataRapor = await loadData();
         if (!dataRapor.pelengkap) dataRapor.pelengkap = {};
         if (!dataRapor.pelengkap.ekstrakurikuler) dataRapor.pelengkap.ekstrakurikuler = {};
 
@@ -191,19 +187,18 @@ function setupEventEkstra() {
             }
         });
 
-        saveData(dataRapor);
+        await saveData(dataRapor);
         btn.innerHTML = oriHTML;
         btn.disabled = false;
         
         if (typeof showModal === 'function') {
-            showModal({ title: 'Tersimpan', message: 'Data nilai ekstrakurikuler berhasil disimpan.', type: 'success' });
+            await showModal({ title: 'Tersimpan', message: 'Data nilai ekstrakurikuler berhasil disimpan.', type: 'success' });
         }
     });
 
-    // C. Fitur Export Template Excel (Via XLSX)
-    document.getElementById('btnExcelExportEkstra').addEventListener('click', () => {
+    document.getElementById('btnExcelExportEkstra').addEventListener('click', async () => {
         if (typeof XLSX === 'undefined') { alert("Library XLSX belum dimuat!"); return; }
-        const dataRapor = loadData();
+        const dataRapor = await loadData();
         const dataSiswa = dataRapor.dataSiswa || [];
         const dataEkstra = dataRapor.ekstrakurikuler || [];
         
@@ -255,7 +250,7 @@ function setupEventEkstra() {
 
                 if (jsonData.length === 0) throw new Error("File Excel kosong.");
                 
-                const dataRapor = loadData();
+                const dataRapor = await loadData();
                 const dataSiswa = dataRapor.dataSiswa || [];
                 const dataEkstra = dataRapor.ekstrakurikuler || [];
                 
@@ -285,10 +280,10 @@ function setupEventEkstra() {
                     }
                 });
 
-                saveData(dataRapor);
-                renderTabelEkstra();
+                await saveData(dataRapor);
+                await renderTabelEkstra();
                 if (typeof showModal === 'function') {
-                    showModal({ title: 'Berhasil', message: `Data diimpor. ${updatedCount} entri nilai diproses.`, type: 'success' });
+                    await showModal({ title: 'Berhasil', message: `Data diimpor. ${updatedCount} entri nilai diproses.`, type: 'success' });
                 }
             } catch (error) {
                 alert('Gagal memproses file: ' + error.message);

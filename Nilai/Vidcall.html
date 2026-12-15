@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Video Call Grup</title>
+    <link id="favicon" rel="icon" type="image/x-icon" href="../../Bangbin.png"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            background-color: #1a252f;
+            color: white;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        /* ── Setup Screen ── */
+        #setup-overlay {
+            position: fixed;
+            inset: 0;
+            background: #1a252f;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 100;
+        }
+
+        .setup-card {
+            width: 100%;
+            max-width: 380px;
+            background: #243342;
+            border-radius: 20px;
+            padding: 32px 24px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .setup-icon {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .setup-card h2 {
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .setup-card p {
+            text-align: center;
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .setup-field {
+            margin-bottom: 14px;
+        }
+
+        .setup-field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: rgba(255,255,255,0.55);
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .setup-field .input-wrapper {
+            position: relative;
+        }
+
+        .setup-field .input-wrapper i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.35);
+            font-size: 14px;
+        }
+
+        .setup-field input {
+            width: 100%;
+            padding: 12px 12px 12px 38px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.06);
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .setup-field input::placeholder { color: rgba(255,255,255,0.28); }
+
+        .setup-field input:focus {
+            border-color: #3498db;
+            background: rgba(52, 152, 219, 0.08);
+        }
+
+        .setup-hint {
+            font-size: 0.76rem;
+            color: rgba(255,255,255,0.35);
+            margin-top: 7px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #setup-error {
+            font-size: 0.8rem;
+            color: #e74c3c;
+            min-height: 18px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        #start-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #3498db, #2471a3);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            letter-spacing: 0.3px;
+        }
+
+        #start-btn:hover { opacity: 0.9; }
+        #start-btn:active { transform: scale(0.98); }
+
+        /* ── Main App ── */
+        #app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+        }
+
+        /* ── Header ── */
+        #app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background-color: rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        #app-header h1 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            opacity: 0.85;
+        }
+
+        #my-id-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(52, 152, 219, 0.2);
+            border: 1px solid rgba(52, 152, 219, 0.4);
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #7fc8f0;
+            cursor: pointer;
+            transition: background 0.2s;
+            max-width: 160px;
+            overflow: hidden;
+        }
+
+        #my-id-badge:hover { background: rgba(52, 152, 219, 0.35); }
+
+        #my-id-badge i { font-size: 10px; flex-shrink: 0; }
+
+        #my-id-badge span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ── Video Grid ── */
+        #video-grid {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            overflow-y: auto;
+        }
+
+        #video-grid video {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border: 2.5px solid #3498db;
+            border-radius: 16px;
+            background: #000;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 620px) {
+            #video-grid {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-content: center;
+            }
+            #video-grid video {
+                width: calc(50% - 5px);
+                max-width: none;
+            }
+        }
+
+        /* ── Controls Bar ── */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #1e2e3d;
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+            flex-shrink: 0;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .connect-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .connect-row input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.07);
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .connect-row input[type="text"]::placeholder { color: rgba(255,255,255,0.35); }
+        .connect-row input[type="text"]:focus {
+            border-color: #3498db;
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        #call-btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+            flex-shrink: 0;
+        }
+        #call-btn:hover { background-color: #2980b9; }
+
+        .action-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .control-btn {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: none;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+            flex-shrink: 0;
+        }
+        .control-btn:active { transform: scale(0.92); }
+
+        #toggle-mic-btn  { background-color: #2ecc71; }
+        #toggle-mic-btn:hover { background-color: #27ae60; }
+        #toggle-mic-btn.disabled { background-color: #e74c3c; }
+        #toggle-mic-btn.speaking {
+            background-color: #e74c3c;
+            box-shadow: 0 0 18px rgba(231, 76, 60, 0.65);
+        }
+
+        #toggle-cam-btn  { background-color: #2ecc71; }
+        #toggle-cam-btn:hover { background-color: #27ae60; }
+        #toggle-cam-btn.disabled { background-color: #e74c3c; }
+
+        #exit-btn {
+            background-color: #e74c3c;
+            width: 64px;
+            height: 64px;
+            font-size: 22px;
+        }
+        #exit-btn:hover { background-color: #c0392b; }
+
+        /* ── Notification ── */
+        #notification {
+            position: fixed;
+            top: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #2ecc71;
+            color: white;
+            padding: 9px 22px;
+            border-radius: 20px;
+            display: none;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 200;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Setup Screen ── -->
+<div id="setup-overlay">
+    <div class="setup-card">
+        <div class="setup-icon">📹</div>
+        <h2>Video Call Grup</h2>
+        <p>Atur ID Anda sebelum bergabung.<br>Kosongkan untuk ID otomatis.</p>
+
+        <div class="setup-field">
+            <label>ID Anda</label>
+            <div class="input-wrapper">
+                <i class="fas fa-id-badge"></i>
+                <input type="text" id="custom-id-input"
+                    placeholder="Contoh: Bangbin2"
+                    maxlength="50"
+                    autocomplete="off"
+                    spellcheck="false">
+            </div>
+            <div class="setup-hint">
+                <i class="fas fa-info-circle"></i>
+                Hanya huruf, angka, dan tanda hubung (-)
+            </div>
+        </div>
+
+        <div id="setup-error"></div>
+
+        <button id="start-btn">
+            <i class="fas fa-video"></i>&nbsp; Mulai Panggilan
+        </button>
+    </div>
+</div>
+
+<!-- ── Main App ── -->
+<div id="app-container">
+    <div id="app-header">
+        <h1>📹 Video Call Grup</h1>
+        <div id="my-id-badge" title="Klik untuk salin ID Anda">
+            <i class="fas fa-copy"></i>
+            <span id="my-id-text">Memuat...</span>
+        </div>
+    </div>
+
+    <div id="video-grid"></div>
+
+    <div class="controls">
+        <div class="connect-row">
+            <input type="text" id="peer-id-input" placeholder="Masukkan ID teman">
+            <button id="call-btn"><i class="fas fa-phone"></i> Gabung</button>
+        </div>
+        <div class="action-row">
+            <button id="toggle-mic-btn" class="control-btn" title="Mute/Unmute Mic">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <button id="exit-btn" class="control-btn" title="Keluar Panggilan">
+                <i class="fas fa-phone-slash"></i>
+            </button>
+            <button id="toggle-cam-btn" class="control-btn" title="Turn On/Off Camera">
+                <i class="fas fa-video"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="notification">ID berhasil disalin!</div>
+
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script>
+    const setupOverlay  = document.getElementById('setup-overlay');
+    const customIdInput = document.getElementById('custom-id-input');
+    const startBtn      = document.getElementById('start-btn');
+    const setupError    = document.getElementById('setup-error');
+
+    // Hanya boleh huruf, angka, dan tanda hubung
+    const VALID_ID = /^[a-zA-Z0-9\-]*$/;
+
+    startBtn.addEventListener('click', handleStart);
+    customIdInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleStart(); });
+
+    function handleStart() {
+        const raw = customIdInput.value.trim();
+        setupError.textContent = '';
+
+        if (raw && !VALID_ID.test(raw)) {
+            setupError.textContent = 'ID hanya boleh berisi huruf, angka, dan tanda hubung (-).';
+            return;
+        }
+
+        const chosenId = raw || undefined; // undefined = PeerJS buat otomatis
+        setupOverlay.style.display = 'none';
+        initializeApp(chosenId);
+    }
+
+    // ── Main App ──
+    function initializeApp(chosenId) {
+        const videoGrid    = document.getElementById('video-grid');
+        const myIdText     = document.getElementById('my-id-text');
+        const myIdBadge    = document.getElementById('my-id-badge');
+        const peerIdInput  = document.getElementById('peer-id-input');
+        const callBtn      = document.getElementById('call-btn');
+        const notification = document.getElementById('notification');
+        const toggleMicBtn = document.getElementById('toggle-mic-btn');
+        const toggleCamBtn = document.getElementById('toggle-cam-btn');
+        const exitBtn      = document.getElementById('exit-btn');
+
+        const myPeer = new Peer(chosenId, {
+            host: '0.peerjs.com', port: 443, path: '/', secure: true
+        });
+
+        const myVideo = document.createElement('video');
+        myVideo.muted = true;
+        const peers = {};
+        let myStream;
+        let audioVisualizerId;
+
+        navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+        .then(stream => {
+            myStream = stream;
+            addVideoStream(myVideo, stream);
+            setupAudioVisualizer();
+
+            myPeer.on('call', call => {
+                call.answer(stream);
+                const video = document.createElement('video');
+                call.on('stream', userVideoStream => addVideoStream(video, userVideoStream));
+                call.on('close', () => video.remove());
+                peers[call.peer] = call;
+            });
+
+            callBtn.addEventListener('click', () => {
+                const friendId = peerIdInput.value.trim();
+                if (friendId && !peers[friendId]) {
+                    connectToNewUser(friendId, stream);
+                    peerIdInput.value = '';
+                }
+            });
+
+            peerIdInput.addEventListener('keydown', e => {
+                if (e.key === 'Enter') callBtn.click();
+            });
+
+            toggleMicBtn.addEventListener('click', () => {
+                const audioTrack = myStream.getAudioTracks()[0];
+                const icon = toggleMicBtn.querySelector('i');
+                audioTrack.enabled = !audioTrack.enabled;
+                icon.className = audioTrack.enabled ? 'fas fa-microphone' : 'fas fa-microphone-slash';
+                toggleMicBtn.classList.toggle('disabled', !audioTrack.enabled);
+            });
+
+            toggleCamBtn.addEventListener('click', () => {
+                const videoTrack = myStream.getVideoTracks()[0];
+                const icon = toggleCamBtn.querySelector('i');
+                videoTrack.enabled = !videoTrack.enabled;
+                icon.className = videoTrack.enabled ? 'fas fa-video' : 'fas fa-video-slash';
+                toggleCamBtn.classList.toggle('disabled', !videoTrack.enabled);
+            });
+
+            exitBtn.addEventListener('click', () => {
+                if (audioVisualizerId) cancelAnimationFrame(audioVisualizerId);
+                Object.values(peers).forEach(call => { if (call) call.close(); });
+                if (myStream) myStream.getTracks().forEach(track => track.stop());
+                if (myPeer && !myPeer.destroyed) myPeer.destroy();
+                document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100dvh;background:#1a252f;color:white;font-size:1.3em;text-align:center;padding:20px;">Anda telah keluar dari panggilan.</div>';
+            });
+
+        }).catch(err => {
+            console.error("Gagal mengakses media:", err);
+            alert("Tidak bisa mengakses kamera/mikrofon. Pastikan Anda memberikan izin.");
+        });
+
+        // Tampilkan ID di header + badge bisa diklik untuk salin
+        myPeer.on('open', id => {
+            myIdText.textContent = id;
+            myIdBadge.addEventListener('click', () => {
+                navigator.clipboard.writeText(id).then(() => {
+                    notification.style.display = 'block';
+                    setTimeout(() => { notification.style.display = 'none'; }, 2000);
+                });
+            });
+        });
+
+        myPeer.on('error', err => {
+            if (err.type === 'unavailable-id') {
+                alert(`ID "${chosenId}" sudah dipakai orang lain. Silakan refresh dan pilih ID yang berbeda.`);
+            }
+        });
+
+        function connectToNewUser(userId, stream) {
+            const call = myPeer.call(userId, stream);
+            const video = document.createElement('video');
+            call.on('stream', userVideoStream => addVideoStream(video, userVideoStream));
+            call.on('close', () => { video.remove(); delete peers[userId]; });
+            peers[userId] = call;
+        }
+
+        function addVideoStream(video, stream) {
+            video.srcObject = stream;
+            video.addEventListener('loadedmetadata', () => video.play());
+            videoGrid.append(video);
+        }
+
+        function setupAudioVisualizer() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const analyser     = audioContext.createAnalyser();
+            const microphone   = audioContext.createMediaStreamSource(myStream);
+            analyser.fftSize   = 512;
+            const bufferLength = analyser.frequencyBinCount;
+            const dataArray    = new Uint8Array(bufferLength);
+            microphone.connect(analyser);
+
+            const detectSpeaking = () => {
+                if (!myStream) return;
+                const isMicEnabled = myStream.getAudioTracks()[0]?.enabled || false;
+                if (!isMicEnabled) {
+                    toggleMicBtn.classList.remove('speaking');
+                    audioVisualizerId = requestAnimationFrame(detectSpeaking);
+                    return;
+                }
+                analyser.getByteFrequencyData(dataArray);
+                const avg = dataArray.reduce((a, b) => a + b, 0) / bufferLength;
+                toggleMicBtn.classList.toggle('speaking', avg > 20);
+                audioVisualizerId = requestAnimationFrame(detectSpeaking);
+            };
+            detectSpeaking();
+        }
+    }
+</script>
+</body>
+</html>
