@@ -119,6 +119,32 @@
         @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes modalZoomIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        #idleDonation {
+            width: min(390px, calc(100% - 32px));
+            padding: clamp(18px, 5vw, 28px);
+            border: 0;
+            border-radius: var(--radius-lg);
+            background: white;
+            color: var(--text-main);
+            text-align: center;
+            text-wrap: balance;
+            box-shadow: 0 20px 60px #201e2733;
+        }
+        #idleDonation::backdrop { background: #17101fcc; backdrop-filter: blur(4px); }
+        #idleDonation svg { width: 56px; padding: 14px; border-radius: 50%; background: var(--ui-tint); fill: var(--primary-color); }
+        #idleDonation h2 { margin: 12px 0 6px; font-size: 1.22rem; }
+        #idleDonation p { margin: 0; color: var(--secondary-color); font-size: .9rem; line-height: 1.55; }
+        #idleDonation dl { margin: 20px 0; padding: 0 14px; background: var(--bg-light); border-radius: var(--radius-md); font-size: .9rem; }
+        #idleDonation dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; padding: 12px 0; }
+        #idleDonation dl div + div { border-top: 1px solid var(--border-color); }
+        #idleDonation dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; user-select: all; }
+        #idleDonation button { width: 100%; font-weight: 600; }
+        #idleDonation button:hover { background: var(--primary-hover); }
+        @media (prefers-reduced-motion: no-preference) {
+            #idleDonation[open] { animation: modalZoomIn .35s cubic-bezier(.34, 1.56, .64, 1); }
+            #idleDonation[open] svg { animation: modalZoomIn .45s .12s both; }
+        }
         
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -1085,6 +1111,22 @@ body.auth-locked { overflow: hidden; }
         </div>
     </div>
 
+    <dialog id="idleDonation" aria-labelledby="idleDonationTitle" aria-describedby="idleDonationMessage">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21C10 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-8 11-10 13Z"/>
+        </svg>
+        <h2 id="idleDonationTitle">Terima kasih atas donasinya!</h2>
+        <p id="idleDonationMessage">Donasi Anda membantu kami memelihara server Bangbin.</p>
+        <dl>
+            <div><dt>OVO</dt><dd>081310051985</dd></div>
+            <div><dt>ShopeePay</dt><dd>081310051985</dd></div>
+            <div><dt>GoPay</dt><dd>081310051985</dd></div>
+        </dl>
+        <form method="dialog">
+            <button type="submit" class="action-button primary" autofocus>Oke</button>
+        </form>
+    </dialog>
+
     <!-- === GERBANG LOGIN & PENDAFTARAN === -->
     <div id="sessionWarning" role="alert" hidden>
         <strong>Sesi akan segera berakhir.</strong> Simpan pekerjaan Anda sekarang.
@@ -1293,7 +1335,7 @@ body.auth-locked { overflow: hidden; }
     <script src="Koku.js"></script>
     <script src="Pelengkap.js"></script>
     <script src="Hasil.js"></script>
-    <script src="auth.js?v=sesi-1jam-1"></script>
+    <script src="auth.js?v=donasi-20menit-1"></script>
 
     <script>
 window.alert = function(msg) { tampilkanModalNotif('Informasi', msg, false); };

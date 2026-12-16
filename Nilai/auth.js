@@ -7,6 +7,7 @@
     const AUTH_SESSION_KEY = 'bangbin_auth_session_v1';
     const SESSION_DURATION_MS = 60 * 60 * 1000;
     const SESSION_WARNING_MS = 2 * 60 * 1000;
+    const DONATION_IDLE_MS = 20 * 60 * 1000;
     const MAX_IMAGE_DIMENSION = 1280;
     const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
@@ -14,6 +15,35 @@
     let finishPageTurn;
     let activeSession = null;
     let sessionTimer;
+    const donationDialog = document.getElementById('idleDonation');
+    let donationTimer;
+    let lastActivity;
+
+    function recordActivity() {
+        if (activeSession && !donationDialog.open) lastActivity = Date.now();
+    }
+
+    function stopDonationReminder() {
+        clearTimeout(donationTimer);
+        if (donationDialog.open) donationDialog.close();
+    }
+
+    function checkDonationReminder() {
+        if (!activeSession || remainingTime(activeSession.loginAt) <= SESSION_WARNING_MS) {
+            stopDonationReminder();
+            return;
+        }
+        clearTimeout(donationTimer);
+        if (donationDialog.open || document.hidden) return;
+
+        // Hitung ulang saat timer berbunyi agar gerakan pointer cukup memperbarui waktu terakhir.
+        const delay = DONATION_IDLE_MS - (Date.now() - lastActivity);
+        if (delay > 0) {
+            donationTimer = setTimeout(checkDonationReminder, delay);
+        } else {
+            donationDialog.showModal();
+        }
+    }
 
     function getAppsScriptUrl() {
         return String(DEFAULT_APPS_SCRIPT_URL || '').trim();
@@ -65,6 +95,7 @@
     function lockSession(expired) {
         clearTimeout(sessionTimer);
         activeSession = null;
+        stopDonationReminder();
         document.getElementById('sessionWarning').hidden = true;
         document.getElementById('actionCloseBtn')?.click();
         document.querySelectorAll('.modal-backdrop').forEach(modal => {
@@ -102,10 +133,12 @@
         document.getElementById('sessionWarning').hidden = !warn;
         clearTimeout(sessionTimer);
         sessionTimer = setTimeout(checkSession, warn ? remaining : remaining - SESSION_WARNING_MS);
+        checkDonationReminder();
     }
 
     function startSession(session) {
         activeSession = session;
+        recordActivity();
         checkSession();
         if (!activeSession) return false;
         updateTopBarUserUI(session);
@@ -510,6 +543,14 @@
     }
 
     function initAuth() {
+        for (const event of ['pointermove', 'pointerdown', 'keydown', 'input', 'wheel', 'scroll']) {
+            document.addEventListener(event, recordActivity, { capture: true, passive: true });
+        }
+        donationDialog.addEventListener('close', () => {
+            recordActivity();
+            checkDonationReminder();
+        });
+
         document.getElementById('tabBtnLogin')?.addEventListener('click', () => switchAuthTab('login'));
         document.getElementById('tabBtnRegister')?.addEventListener('click', () => switchAuthTab('register'));
         document.querySelector('.auth-tabs')?.addEventListener('keydown', event => {
